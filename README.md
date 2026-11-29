@@ -1,3 +1,25 @@
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:150458,50:4C2A92,100:E70488&height=260&section=header&text=Pandas&fontSize=65&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Python%20Data%20Analysis%20Library&descSize=24&descAlignY=58" alt="Pandas - Python Data Analysis Library" width="100%">
+
+<br>
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3000&pause=800&color=E70488&center=true&vCenter=true&width=600&lines=import+pandas+as+pd;df+%3D+pd.read_csv%28%27data.csv%27%29;Cleaning+and+transforming+data;Grouping%2C+merging+and+reshaping;Turning+raw+data+into+insights" alt="Typing animation">
+
+<br>
+
+<a href="https://pypi.org/project/pandas/"><img src="https://img.shields.io/pypi/v/pandas?style=flat&color=150458&label=PyPI&logo=pypi&logoColor=white" alt="PyPI Version"></a>
+<a href="https://pypi.org/project/pandas/"><img src="https://img.shields.io/pypi/dm/pandas?style=flat&color=2EC4B6&label=Downloads" alt="Monthly Downloads"></a>
+<a href="https://pandas.pydata.org/docs/"><img src="https://img.shields.io/badge/Docs-Read_Now-E70488?style=flat&logo=pandas&logoColor=white" alt="Documentation"></a>
+<a href="https://github.com/pandas-dev/pandas"><img src="https://img.shields.io/badge/GitHub-Source_Code-0B1F3A?style=flat&logo=github&logoColor=white" alt="Source Code"></a>
+
+</div> 
+
+<div align="center">
+  <img src="./panda.svg" alt="Animated panda waving" width="280">
+</div>
+
+
 # Pandas Complete Notes
 
 
