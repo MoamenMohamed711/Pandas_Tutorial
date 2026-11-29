@@ -32,7 +32,7 @@
 - [4 Best Pandas GitHub repos. Exercises and Projects](https://medium.com/@DoaaA/4-best-pandas-github-repos-a3627a3c5a89)
 - [pandas documentation](https://pandas.pydata.org/docs/reference/frame.html)
 - [Luke Barousse pandas Github](https://github.com/lukebarousse/Python_Data_Analytics_Course/blob/main/1_Basics/23_Pandas_Intro.ipynb)
-
+- [W3school pandas](https://www.w3schools.com/python/pandas/)
 
 ## Table of Contents
 
