@@ -1,0 +1,181 @@
+Order_ID,Customer_ID,Customer_Name,City,Product,Category,Quantity,Unit_Price,Discount,Order_Date,Payment_Method,Sales_Channel
+ORD-1001,CUST-039,Rawan Taha,,Sneakers,Fashion,1,65.0,0.0,2025-01-04,Debit Card,Mobile App
+ORD-1002,CUST-013,Rana Gamal,Giza,Sneakers,Fashion,2,65.0,0.0,2025-01-06,Cash on Delivery,Marketplace
+ORD-1003,CUST-006,Laila Nabil,Port Said,Vacuum Cleaner,Home & Kitchen,5,130.0,0.1,2025-01-10,Debit Card,Mobile App
+ORD-1004,CUST-020,Mostafa Reda,Giza,Blender,Home & Kitchen,3,45.0,0.15,2025-01-10,Mobile Wallet,Website
+ORD-1005,CUST-021,Aya Hussein,Mansoura,Blender,Home & Kitchen,2,45.0,0.0,2025-01-10,Debit Card,Website
+ORD-1006,CUST-027,Nada Kamal,Alexandria,Blender,Home & Kitchen,1,45.0,0.0,2025-01-14,Cash on Delivery,Mobile App
+ORD-1007,CUST-013,Rana Gamal,Giza,Jacket,Fashion,4,90.0,0.05,2025-01-16,Credit Card,Website
+ORD-1008,CUST-039,Rawan Taha,Cairo,Textbook,Books,2,35.0,0.1,2025-01-18,Debit Card,Mobile App
+ORD-1009,CUST-021,Aya Hussein,Mansoura,Coffee Maker,Home & Kitchen,1,70.0,0.0,2025-01-20,Debit Card,Mobile App
+ORD-1010,CUST-012,Tamer Wael,Luxor,Yoga Mat,Sports,1,20.0,0.0,2025-01-25,Credit Card,Website
+ORD-1011,CUST-039,Rawan Taha,,Football,Sports,1,25.0,0.05,2025-02-05,Credit Card,Website
+ORD-1012,CUST-037,Lina Abdallah,Cairo,Jeans,Fashion,1,40.0,,2025-02-05,Cash on Delivery,Website
+ORD-1013,CUST-020,Mostafa Reda,Giza,Blender,Home & Kitchen,1,45.0,0.1,2025-02-07,Cash on Delivery,Marketplace
+ORD-1014,CUST-001,Ahmed Hassan,Tanta,Jeans,Fashion,2,40.0,0.05,2025-02-08,Cash on Delivery,Mobile App
+ORD-1015,CUST-024,Amr Lotfy,Luxor,Dumbbell Set,Sports,2,55.0,0.0,2025-02-10,Credit Card,Website
+ORD-1016,CUST-023,Farida Magdy,Port Said,T-Shirt,Fashion,1,18.0,0.15,2025-02-11,Credit Card,Marketplace
+ORD-1017,CUST-006,Laila Nabil,Port Said,Novel,Books,2,12.0,0.1,2025-02-14,Credit Card,Mobile App
+ORD-1018,CUST-026,Hossam Fawzy,Cairo,Jeans,Fashion,5,40.0,0.1,2025-02-15,Cash on Delivery,Mobile App
+ORD-1019,CUST-034,Ziad Farouk,Alexandria,T-Shirt,Fashion,3,18.0,0.0,2025-02-16,Mobile Wallet,Marketplace
+ORD-1020,CUST-005,Youssef Adel,Cairo,Coffee Maker,Home & Kitchen,2,70.0,0.0,2025-02-18,Credit Card,Website
+ORD-1021,CUST-029,Reem Hamdy,,Cookbook,Books,,22.0,0.05,2025-02-20,Cash on Delivery,Website
+ORD-1022,CUST-006,Laila Nabil,Port Said,Air Fryer,Home & Kitchen,4,110.0,0.0,2025-02-21,Credit Card,Mobile App
+ORD-1023,CUST-030,Walid Anwar,Mansoura,Textbook,Books,1,35.0,0.2,2025-02-22,,Website
+ORD-1024,CUST-017,Heba Mansour,Giza,Dumbbell Set,Sports,1,55.0,0.0,2025-02-22,Credit Card,Mobile App
+ORD-1025,CUST-001,Ahmed Hassan,Tanta,Headphones,Electronics,4,75.0,0.05,2025-02-25,Credit Card,Website
+ORD-1026,CUST-039,Rawan Taha,Cairo,T-Shirt,Fashion,2,18.0,0.15,2025-02-26,Cash on Delivery,Website
+ORD-1027,CUST-007,Hany Mostafa,Tanta,Smartwatch,Electronics,3,150.0,0.0,2025-03-01,Mobile Wallet,Website
+ORD-1028,CUST-024,Amr Lotfy,Luxor,Cookbook,Books,2,22.0,0.0,2025-03-01,Credit Card,Website
+ORD-1029,CUST-008,Nour Tarek,Tanta,Smartwatch,Electronics,2,150.0,0.05,2025-03-01,Debit Card,Website
+ORD-1030,CUST-038,Adel Sobhy,Alexandria,Yoga Mat,Sports,1,20.0,0.05,2025-03-03,Cash on Delivery,Website
+ORD-1031,CUST-030,Walid Anwar,Mansoura,Headphones,Electronics,1,75.0,,2025-03-03,Mobile Wallet,Marketplace
+ORD-1032,CUST-033,Menna Wahba,Alexandria,Yoga Mat,Sports,1,20.0,0.05,2025-03-06,Cash on Delivery,Website
+ORD-1033,CUST-018,Ali Zaki,Cairo,Novel,Books,1,12.0,0.15,2025-03-07,Credit Card,Website
+ORD-1034,CUST-019,Noha Sherif,Tanta,T-Shirt,Fashion,4,18.0,0.0,2025-03-10,Cash on Delivery,Website
+ORD-1035,CUST-026,Hossam Fawzy,Cairo,Novel,Books,,12.0,0.0,2025-03-12,Credit Card,Website
+ORD-1036,CUST-032,Sherif Ramadan,Port Said,Novel,Books,2,12.0,0.0,2025-03-13,Mobile Wallet,Website
+ORD-1037,CUST-034,Ziad Farouk,Alexandria,Yoga Mat,Sports,3,20.0,0.0,2025-03-14,Debit Card,Mobile App
+ORD-1038,CUST-001,Ahmed Hassan,Tanta,Coffee Maker,Home & Kitchen,3,70.0,0.0,2025-03-17,Cash on Delivery,Website
+ORD-1039,CUST-027,Nada Kamal,Alexandria,T-Shirt,Fashion,2,18.0,0.0,,Credit Card,Marketplace
+ORD-1040,CUST-005,Youssef Adel,Cairo,Smartwatch,Electronics,2,150.0,0.05,2025-03-25,Debit Card,Marketplace
+ORD-1041,CUST-012,Tamer Wael,Luxor,T-Shirt,Fashion,5,18.0,0.0,2025-03-27,Mobile Wallet,Website
+ORD-1042,CUST-034,Ziad Farouk,Alexandria,Headphones,Electronics,2,75.0,0.15,2025-03-27,Cash on Delivery,Website
+ORD-1043,CUST-011,Mariam Ezz,Alexandria,T-Shirt,Fashion,3,18.0,0.0,2025-03-28,Debit Card,Website
+ORD-1044,CUST-032,Sherif Ramadan,Port Said,T-Shirt,Fashion,4,18.0,0.0,2025-04-02,Mobile Wallet,Mobile App
+ORD-1045,CUST-019,Noha Sherif,Tanta,Sneakers,Fashion,3,65.0,0.1,2025-04-08,Mobile Wallet,Website
+ORD-1046,CUST-010,Karim Salah,Alexandria,Jeans,Fashion,1,40.0,0.15,2025-04-09,Credit Card,Marketplace
+ORD-1047,CUST-014,Mahmoud Fouad,Tanta,Novel,Books,2,12.0,0.0,2025-04-10,Debit Card,Mobile App
+ORD-1048,CUST-022,Tarek Nasser,Alexandria,Novel,Books,1,12.0,0.0,2025-04-13,Debit Card,Marketplace
+ORD-1049,CUST-031,Jana Essam,Mansoura,Jeans,Fashion,2,40.0,0.0,2025-04-20,Cash on Delivery,Mobile App
+ORD-1050,CUST-025,Yasmin Badr,Tanta,T-Shirt,Fashion,,18.0,0.0,2025-04-22,Credit Card,Marketplace
+ORD-1051,CUST-038,Adel Sobhy,,Football,Sports,2,25.0,0.0,2025-04-24,Credit Card,Website
+ORD-1052,CUST-035,Hana Metwally,Alexandria,Headphones,Electronics,2,75.0,,2025-04-24,Mobile Wallet,Website
+ORD-1053,CUST-031,Jana Essam,Mansoura,Headphones,Electronics,1,75.0,0.0,2025-04-26,Mobile Wallet,Website
+ORD-1054,CUST-025,Yasmin Badr,,Smartwatch,Electronics,5,150.0,0.0,2025-04-30,Cash on Delivery,Marketplace
+ORD-1055,CUST-012,Tamer Wael,Luxor,T-Shirt,Fashion,1,18.0,0.15,2025-04-30,Mobile Wallet,Mobile App
+ORD-1056,CUST-017,Heba Mansour,Giza,Sneakers,Fashion,1,65.0,,2025-05-03,Cash on Delivery,Marketplace
+ORD-1057,CUST-005,Youssef Adel,Cairo,Novel,Books,1,12.0,0.0,2025-05-04,Cash on Delivery,Website
+ORD-1058,CUST-015,Salma Ashraf,Alexandria,Textbook,Books,1,35.0,0.0,2025-05-06,Cash on Delivery,Marketplace
+ORD-1059,CUST-038,Adel Sobhy,Alexandria,Blender,Home & Kitchen,2,45.0,0.0,2025-05-09,Debit Card,Mobile App
+ORD-1060,CUST-018,Ali Zaki,Cairo,Football,Sports,2,25.0,0.0,2025-05-10,Debit Card,Mobile App
+ORD-1061,CUST-005,Youssef Adel,Cairo,Novel,Books,1,12.0,0.1,2025-05-11,Credit Card,Marketplace
+ORD-1062,CUST-027,Nada Kamal,Alexandria,Coffee Maker,Home & Kitchen,1,70.0,0.1,2025-05-13,Cash on Delivery,Website
+ORD-1063,CUST-039,Rawan Taha,Cairo,Blender,Home & Kitchen,1,45.0,0.15,2025-05-14,Credit Card,Website
+ORD-1064,CUST-035,Hana Metwally,Alexandria,Blender,Home & Kitchen,1,45.0,0.2,2025-05-15,Credit Card,Mobile App
+ORD-1065,CUST-011,Mariam Ezz,Alexandria,Headphones,Electronics,,75.0,0.2,2025-05-16,Debit Card,Website
+ORD-1066,CUST-019,Noha Sherif,Tanta,Headphones,Electronics,3,75.0,0.15,2025-05-21,Debit Card,Website
+ORD-1067,CUST-022,Tarek Nasser,Alexandria,Yoga Mat,Sports,1,20.0,0.0,2025-05-22,Credit Card,Website
+ORD-1068,CUST-010,Karim Salah,Alexandria,Sneakers,Fashion,,65.0,0.0,2025-05-28,Cash on Delivery,Website
+ORD-1069,CUST-011,Mariam Ezz,Alexandria,Jacket,Fashion,1,90.0,,,Mobile Wallet,Marketplace
+ORD-1070,CUST-010,Karim Salah,Alexandria,Cookbook,Books,2,22.0,0.05,2025-06-08,Credit Card,Mobile App
+ORD-1071,CUST-040,Mazen Helmy,Giza,Jeans,Fashion,,40.0,0.0,2025-06-09,Credit Card,Website
+ORD-1072,CUST-030,Walid Anwar,Mansoura,Yoga Mat,Sports,1,20.0,0.1,2025-06-12,Credit Card,Website
+ORD-1073,CUST-034,Ziad Farouk,Alexandria,Novel,Books,4,12.0,0.05,2025-06-15,Cash on Delivery,Website
+ORD-1074,CUST-033,Menna Wahba,Alexandria,Sneakers,Fashion,1,65.0,0.0,2025-06-19,Cash on Delivery,Mobile App
+ORD-1075,CUST-039,Rawan Taha,Cairo,Jacket,Fashion,2,90.0,0.0,2025-06-23,Credit Card,Marketplace
+ORD-1076,CUST-005,Youssef Adel,Cairo,Yoga Mat,Sports,2,20.0,0.0,2025-06-24,Cash on Delivery,Marketplace
+ORD-1077,CUST-036,Bassem Yassin,Cairo,Cookbook,Books,1,22.0,0.0,2025-06-27,Credit Card,Website
+ORD-1078,CUST-003,Omar Khaled,Aswan,Yoga Mat,Sports,2,20.0,,2025-07-04,Debit Card,Website
+ORD-1079,CUST-020,Mostafa Reda,Giza,Headphones,Electronics,,75.0,0.05,2025-07-05,Mobile Wallet,Mobile App
+ORD-1080,CUST-024,Amr Lotfy,Luxor,Dumbbell Set,Sports,4,55.0,0.05,2025-07-06,Credit Card,Mobile App
+ORD-1081,CUST-015,Salma Ashraf,Alexandria,T-Shirt,Fashion,1,18.0,0.0,2025-07-06,Credit Card,Mobile App
+ORD-1082,CUST-006,Laila Nabil,Port Said,Headphones,Electronics,1,75.0,0.0,2025-07-06,Debit Card,Mobile App
+ORD-1083,CUST-008,Nour Tarek,Tanta,T-Shirt,Fashion,1,18.0,0.0,2025-07-10,Cash on Delivery,Mobile App
+ORD-1084,CUST-033,Menna Wahba,Alexandria,Textbook,Books,2,35.0,0.1,2025-07-11,Mobile Wallet,Website
+ORD-1085,CUST-013,Rana Gamal,Giza,Laptop,Electronics,2,850.0,0.1,2025-07-14,Mobile Wallet,Website
+ORD-1086,CUST-013,Rana Gamal,Giza,Sneakers,Fashion,1,65.0,0.0,2025-07-15,Credit Card,Website
+ORD-1087,CUST-037,Lina Abdallah,Cairo,Novel,Books,1,12.0,0.15,2025-07-16,Credit Card,Website
+ORD-1088,CUST-006,Laila Nabil,Port Said,Coffee Maker,Home & Kitchen,4,70.0,0.0,2025-07-20,Cash on Delivery,Website
+ORD-1089,CUST-037,Lina Abdallah,Cairo,Sneakers,Fashion,1,65.0,0.15,2025-07-21,Credit Card,Mobile App
+ORD-1090,CUST-037,Lina Abdallah,Cairo,Sneakers,Fashion,2,65.0,0.0,2025-07-25,Mobile Wallet,Website
+ORD-1091,CUST-024,Amr Lotfy,Luxor,Coffee Maker,Home & Kitchen,3,70.0,0.0,2025-07-27,Cash on Delivery,Website
+ORD-1092,CUST-007,Hany Mostafa,Tanta,Football,Sports,1,25.0,0.1,2025-07-29,Credit Card,Mobile App
+ORD-1093,CUST-007,Hany Mostafa,Tanta,Novel,Books,1,12.0,0.0,2025-07-30,Cash on Delivery,Mobile App
+ORD-1094,CUST-012,Tamer Wael,Luxor,Headphones,Electronics,1,75.0,0.0,2025-08-02,Credit Card,Website
+ORD-1095,CUST-024,Amr Lotfy,Luxor,Yoga Mat,Sports,4,20.0,0.0,2025-08-02,,Marketplace
+ORD-1096,CUST-007,Hany Mostafa,Tanta,Dumbbell Set,Sports,1,55.0,0.0,,Debit Card,Marketplace
+ORD-1097,CUST-019,Noha Sherif,Tanta,Coffee Maker,Home & Kitchen,1,70.0,,,Debit Card,Mobile App
+ORD-1098,CUST-005,Youssef Adel,Cairo,Novel,Books,1,12.0,0.1,2025-08-10,Cash on Delivery,Mobile App
+ORD-1099,CUST-022,Tarek Nasser,Alexandria,Smartwatch,Electronics,1,150.0,0.1,2025-08-10,Cash on Delivery,Website
+ORD-1100,CUST-001,Ahmed Hassan,Tanta,Yoga Mat,Sports,2,20.0,0.0,2025-08-24,Mobile Wallet,Marketplace
+ORD-1101,CUST-029,Reem Hamdy,Cairo,T-Shirt,Fashion,1,18.0,0.0,2025-08-25,Mobile Wallet,Website
+ORD-1102,CUST-003,Omar Khaled,Aswan,T-Shirt,Fashion,2,18.0,0.0,2025-08-25,Debit Card,Marketplace
+ORD-1103,CUST-008,Nour Tarek,Tanta,Smartwatch,Electronics,2,150.0,0.0,2025-08-26,Credit Card,Mobile App
+ORD-1104,CUST-007,Hany Mostafa,Tanta,Football,Sports,4,25.0,0.0,2025-08-27,Cash on Delivery,Website
+ORD-1105,CUST-034,Ziad Farouk,Alexandria,Smartphone,Electronics,1,600.0,0.15,2025-08-29,Mobile Wallet,Website
+ORD-1106,CUST-003,Omar Khaled,Aswan,Vacuum Cleaner,Home & Kitchen,4,130.0,0.15,2025-08-31,Credit Card,Mobile App
+ORD-1107,CUST-018,Ali Zaki,Cairo,Headphones,Electronics,2,75.0,0.1,2025-09-01,Debit Card,Mobile App
+ORD-1108,CUST-024,Amr Lotfy,Luxor,Novel,Books,1,12.0,0.0,2025-09-04,Debit Card,Website
+ORD-1109,CUST-021,Aya Hussein,Mansoura,Air Fryer,Home & Kitchen,3,110.0,0.0,2025-09-05,Credit Card,Mobile App
+ORD-1110,CUST-028,Ibrahim Saad,Cairo,Football,Sports,4,25.0,0.0,2025-09-05,Cash on Delivery,Marketplace
+ORD-1111,CUST-033,Menna Wahba,Alexandria,T-Shirt,Fashion,1,18.0,0.0,2025-09-06,,Mobile App
+ORD-1112,CUST-016,Khaled Ibrahim,Cairo,Smartphone,Electronics,1,600.0,0.0,2025-09-08,Cash on Delivery,Mobile App
+ORD-1113,CUST-034,Ziad Farouk,Alexandria,Laptop,Electronics,2,850.0,0.0,2025-09-09,Cash on Delivery,Website
+ORD-1114,CUST-013,Rana Gamal,Giza,Tablet,Electronics,1,320.0,0.0,2025-09-13,Cash on Delivery,Mobile App
+ORD-1115,CUST-040,Mazen Helmy,Giza,T-Shirt,Fashion,5,18.0,0.15,2025-09-25,Debit Card,Website
+ORD-1116,CUST-021,Aya Hussein,Mansoura,Novel,Books,1,12.0,0.0,2025-09-26,Credit Card,Marketplace
+ORD-1117,CUST-030,Walid Anwar,Mansoura,Vacuum Cleaner,Home & Kitchen,3,130.0,0.15,2025-09-28,Cash on Delivery,Website
+ORD-1118,CUST-036,Bassem Yassin,Cairo,Dumbbell Set,Sports,1,55.0,0.0,2025-10-04,Cash on Delivery,Mobile App
+ORD-1119,CUST-032,Sherif Ramadan,Port Said,Tablet,Electronics,1,320.0,0.05,2025-10-08,Debit Card,Website
+ORD-1120,CUST-035,Hana Metwally,Alexandria,Novel,Books,2,12.0,0.0,2025-10-09,Mobile Wallet,Website
+ORD-1121,CUST-022,Tarek Nasser,Alexandria,Football,Sports,1,25.0,0.0,2025-10-09,Credit Card,Mobile App
+ORD-1122,CUST-002,Mona Samir,Alexandria,Novel,Books,2,12.0,,2025-10-10,Mobile Wallet,Mobile App
+ORD-1123,CUST-020,Mostafa Reda,Giza,Textbook,Books,1,35.0,0.0,2025-10-11,Credit Card,Mobile App
+ORD-1124,CUST-008,Nour Tarek,Tanta,Novel,Books,1,12.0,0.15,2025-10-12,,Marketplace
+ORD-1125,CUST-036,Bassem Yassin,Cairo,Tablet,Electronics,1,320.0,0.0,2025-10-14,Debit Card,Marketplace
+ORD-1126,CUST-010,Karim Salah,Alexandria,Air Fryer,Home & Kitchen,1,110.0,0.05,2025-10-16,Credit Card,Marketplace
+ORD-1127,CUST-010,Karim Salah,Alexandria,Headphones,Electronics,1,75.0,0.0,2025-10-18,Credit Card,Website
+ORD-1128,CUST-010,Karim Salah,Alexandria,Jeans,Fashion,1,40.0,0.0,2025-10-23,Credit Card,Mobile App
+ORD-1129,CUST-026,Hossam Fawzy,Cairo,Cookbook,Books,3,22.0,0.0,2025-10-24,Debit Card,Marketplace
+ORD-1130,CUST-023,Farida Magdy,Port Said,T-Shirt,Fashion,3,18.0,0.0,2025-10-26,Cash on Delivery,Website
+ORD-1131,CUST-038,Adel Sobhy,Alexandria,Dumbbell Set,Sports,3,55.0,0.2,2025-10-26,Credit Card,Website
+ORD-1132,CUST-017,Heba Mansour,Giza,Headphones,Electronics,1,75.0,0.1,2025-10-28,Cash on Delivery,Marketplace
+ORD-1133,CUST-012,Tamer Wael,,Cookbook,Books,4,22.0,0.15,2025-11-01,Cash on Delivery,Mobile App
+ORD-1134,CUST-002,Mona Samir,Alexandria,Air Fryer,Home & Kitchen,2,110.0,0.1,2025-11-01,Credit Card,Mobile App
+ORD-1135,CUST-001,Ahmed Hassan,Tanta,Coffee Maker,Home & Kitchen,1,70.0,0.0,2025-11-02,Credit Card,Marketplace
+ORD-1136,CUST-015,Salma Ashraf,Alexandria,Cookbook,Books,1,22.0,0.2,2025-11-02,Mobile Wallet,Mobile App
+ORD-1137,CUST-038,Adel Sobhy,Alexandria,Yoga Mat,Sports,3,20.0,0.1,2025-11-03,Cash on Delivery,Website
+ORD-1138,CUST-021,Aya Hussein,Mansoura,T-Shirt,Fashion,1,18.0,,2025-11-06,Debit Card,Website
+ORD-1139,CUST-036,Bassem Yassin,Cairo,Tablet,Electronics,1,320.0,0.1,2025-11-08,Cash on Delivery,Website
+ORD-1140,CUST-005,Youssef Adel,Cairo,T-Shirt,Fashion,5,18.0,0.2,2025-11-08,Credit Card,Website
+ORD-1141,CUST-004,Sara Ahmed,Mansoura,Tablet,Electronics,2,320.0,0.15,2025-11-10,Debit Card,Mobile App
+ORD-1142,CUST-034,Ziad Farouk,Alexandria,Football,Sports,1,25.0,0.2,2025-11-11,Cash on Delivery,Marketplace
+ORD-1143,CUST-005,Youssef Adel,Cairo,Cookbook,Books,5,22.0,0.2,2025-11-12,Credit Card,Website
+ORD-1144,CUST-003,Omar Khaled,Aswan,Headphones,Electronics,2,75.0,0.05,2025-11-13,Cash on Delivery,Website
+ORD-1145,CUST-017,Heba Mansour,Giza,Smartwatch,Electronics,1,150.0,0.2,2025-11-14,Debit Card,Marketplace
+ORD-1146,CUST-037,Lina Abdallah,Cairo,Headphones,Electronics,4,75.0,0.1,2025-11-14,Cash on Delivery,Website
+ORD-1147,CUST-028,Ibrahim Saad,,Yoga Mat,Sports,4,20.0,0.15,2025-11-15,,Mobile App
+ORD-1148,CUST-004,Sara Ahmed,Mansoura,Sneakers,Fashion,2,65.0,0.0,2025-11-15,Credit Card,Mobile App
+ORD-1149,CUST-034,Ziad Farouk,Alexandria,Novel,Books,2,12.0,0.2,2025-11-15,Credit Card,Mobile App
+ORD-1150,CUST-034,Ziad Farouk,Alexandria,T-Shirt,Fashion,1,18.0,0.05,2025-11-16,Credit Card,Website
+ORD-1151,CUST-033,Menna Wahba,Alexandria,T-Shirt,Fashion,,18.0,0.0,2025-11-20,Cash on Delivery,Mobile App
+ORD-1152,CUST-037,Lina Abdallah,Cairo,Headphones,Electronics,2,75.0,0.1,2025-11-20,,Website
+ORD-1153,CUST-010,Karim Salah,Alexandria,Yoga Mat,Sports,1,20.0,0.0,2025-11-21,Credit Card,Mobile App
+ORD-1154,CUST-040,Mazen Helmy,Giza,Coffee Maker,Home & Kitchen,2,70.0,0.0,2025-11-22,Credit Card,Website
+ORD-1155,CUST-013,Rana Gamal,Giza,T-Shirt,Fashion,3,18.0,0.15,2025-11-25,Credit Card,Mobile App
+ORD-1156,CUST-033,Menna Wahba,Alexandria,Textbook,Books,1,35.0,0.1,2025-11-25,Cash on Delivery,Mobile App
+ORD-1157,CUST-024,Amr Lotfy,Luxor,T-Shirt,Fashion,2,18.0,0.2,2025-11-26,Debit Card,Website
+ORD-1158,CUST-032,Sherif Ramadan,Port Said,Yoga Mat,Sports,1,20.0,0.1,2025-11-26,Mobile Wallet,Website
+ORD-1159,CUST-026,Hossam Fawzy,Cairo,Headphones,Electronics,4,75.0,0.15,2025-11-26,Credit Card,Website
+ORD-1160,CUST-026,Hossam Fawzy,Cairo,Jeans,Fashion,1,40.0,0.1,2025-11-30,Cash on Delivery,Website
+ORD-1161,CUST-025,Yasmin Badr,,Jacket,Fashion,2,90.0,0.05,,Debit Card,Website
+ORD-1162,CUST-032,Sherif Ramadan,,Sneakers,Fashion,2,65.0,0.05,2025-12-05,Debit Card,Marketplace
+ORD-1163,CUST-030,Walid Anwar,Mansoura,Headphones,Electronics,1,75.0,0.0,2025-12-08,Mobile Wallet,Website
+ORD-1164,CUST-006,Laila Nabil,Port Said,Headphones,Electronics,2,75.0,0.15,2025-12-08,Mobile Wallet,Marketplace
+ORD-1165,CUST-034,Ziad Farouk,Alexandria,Coffee Maker,Home & Kitchen,3,70.0,0.0,2025-12-09,Mobile Wallet,Marketplace
+ORD-1166,CUST-022,Tarek Nasser,Alexandria,Coffee Maker,Home & Kitchen,2,70.0,0.0,2025-12-09,Credit Card,Website
+ORD-1167,CUST-013,Rana Gamal,Giza,Sneakers,Fashion,3,65.0,0.05,2025-12-11,Credit Card,Mobile App
+ORD-1168,CUST-021,Aya Hussein,Mansoura,T-Shirt,Fashion,5,18.0,0.1,2025-12-12,Cash on Delivery,Marketplace
+ORD-1169,CUST-039,Rawan Taha,Cairo,T-Shirt,Fashion,2,18.0,0.0,2025-12-14,Credit Card,Mobile App
+ORD-1170,CUST-035,Hana Metwally,Alexandria,Jacket,Fashion,2,90.0,0.0,2025-12-16,Cash on Delivery,Website
+ORD-1171,CUST-034,Ziad Farouk,Alexandria,Jacket,Fashion,1,90.0,0.15,2025-12-16,Debit Card,Website
+ORD-1172,CUST-019,Noha Sherif,Tanta,Air Fryer,Home & Kitchen,3,110.0,0.05,,Debit Card,Website
+ORD-1173,CUST-032,Sherif Ramadan,Port Said,T-Shirt,Fashion,,18.0,,2025-12-18,Cash on Delivery,Mobile App
+ORD-1174,CUST-016,Khaled Ibrahim,Cairo,Blender,Home & Kitchen,2,45.0,,2025-12-18,,Marketplace
+ORD-1175,CUST-028,Ibrahim Saad,Cairo,Smartphone,Electronics,1,600.0,0.05,2025-12-21,Credit Card,Marketplace
+ORD-1176,CUST-026,Hossam Fawzy,Cairo,Sneakers,Fashion,4,65.0,0.0,2025-12-23,Credit Card,Website
+ORD-1177,CUST-010,Karim Salah,Alexandria,Sneakers,Fashion,1,65.0,0.15,2025-12-23,,Mobile App
+ORD-1178,CUST-011,Mariam Ezz,Alexandria,Air Fryer,Home & Kitchen,3,110.0,0.0,2025-12-25,Debit Card,Website
+ORD-1179,CUST-003,Omar Khaled,Aswan,T-Shirt,Fashion,1,18.0,0.05,2025-12-25,Credit Card,Marketplace
+ORD-1180,CUST-006,Laila Nabil,Port Said,T-Shirt,Fashion,5,18.0,0.0,2025-12-30,Debit Card,Website
