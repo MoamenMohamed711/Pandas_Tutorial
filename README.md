@@ -16,7 +16,7 @@
 </div> 
 
 <div align="center">
-  <img src="./panda.svg" alt="Animated panda waving" width="280">
+  <img src="./panda.svg" alt="Animated panda waving" width="500">
 </div>
 
 
