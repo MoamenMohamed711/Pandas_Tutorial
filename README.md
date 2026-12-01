@@ -95,6 +95,24 @@
     - [17.2 Key Takeaways — Data Preparation & Aggregation](#172-key-takeaways--data-preparation--aggregation)
     - [17.3 Final Review Questions](#173-final-review-questions)
 - [18. DataFrame Reference](#18-dataframe-reference)
+- [19. Combining DataFrames — Concat & Merge](#19-combining-dataframes--concat--merge)
+    - [19.1 Introduction to Combining DataFrames](#191-introduction-to-combining-dataframes)
+    - [19.2 Concatenating DataFrames — `pd.concat()`](#192-concatenating-dataframes--pdconcat)
+    - [19.3 Understanding Merge — `pd.merge()`](#193-understanding-merge--pdmerge)
+    - [19.4 Types of Joins](#194-types-of-joins)
+    - [19.5 Practical Project — Build an Integrated Sales Dataset](#195-practical-project--build-an-integrated-sales-dataset)
+    - [19.6 Concat & Merge — Summary & Final Review](#196-concat--merge--summary--final-review)
+- [20. Correlation in Pandas](#20-correlation-in-pandas)
+    - [20.1 `corr()` Basics](#201-corr-basics)
+    - [20.2 Shopping Tasks — Load the Data](#202-shopping-tasks--load-the-data)
+    - [20.3 Shopping Tasks — Data Cleaning](#203-shopping-tasks--data-cleaning)
+    - [20.4 Purchase Amount & Review Rating by Category](#204-purchase-amount--review-rating-by-category)
+    - [20.5 Overall Purchasing Performance](#205-overall-purchasing-performance)
+    - [20.6 Top 10 States by Revenue](#206-top-10-states-by-revenue)
+    - [20.7 Subscription Status — Pivot Table vs Correlation](#207-subscription-status--pivot-table-vs-correlation)
+    - [20.8 Previous Purchases, Age & Correlation](#208-previous-purchases-age--correlation)
+    - [20.9 Discounts & Promo Codes — Correlation](#209-discounts--promo-codes--correlation)
+    - [20.10 Spending Across Seasons](#2010-spending-across-seasons)
 
 
 ## 1. Introduction to Pandas
@@ -3356,3 +3374,1558 @@ pt
 | `where()` | Replace all values where the specified condition is False |
 | `xs()` | Returns the cross-section of the DataFrame |
 | `__iter__()` | Returns an iterator of the info axes |
+
+## 19. Combining DataFrames — Concat & Merge
+
+**Learning objectives**
+
+By the end of this notebook, you will be able to:
+- Combine DataFrames vertically and horizontally using `pd.concat()`.
+- Combine related tables using `pd.merge()`.
+- Understand Inner, Left, Right, and Outer joins.
+- Use useful merge parameters to inspect and validate relationships.
+- Build an integrated sales dataset from customers, orders, and products.
+
+```python
+# === Import Libraries
+import pandas as pd
+import numpy as np
+
+# === Read CSV Files
+customers = pd.read_csv("/content/Customers.csv")
+orders = pd.read_csv("/content/Orders.csv")
+products = pd.read_csv("/content/Products.csv")
+```
+
+```python
+# === Preview the Datasets
+
+display(customers)
+display(orders)
+```
+
+**Output:**
+
+<details open>
+<summary>Output table</summary>
+
+<table><thead><tr><th></th><th>Customer_ID</th><th>Customer_Name</th><th>City</th><th>Age</th></tr></thead><tbody><tr><th>0</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td></tr><tr><th>1</th><td>C002</td><td>Mona Samir</td><td>Alexandria</td><td>27</td></tr><tr><th>2</th><td>C003</td><td>Omar Khaled</td><td>Aswan</td><td>35</td></tr><tr><th>3</th><td>C004</td><td>Sara Ahmed</td><td>Mansoura</td><td>39</td></tr><tr><th>4</th><td>C005</td><td>Youssef Adel</td><td>Cairo</td><td>40</td></tr><tr><th>5</th><td>C006</td><td>Laila Nabil</td><td>Port Said</td><td>20</td></tr><tr><th>6</th><td>C007</td><td>Hany Mostafa</td><td>Tanta</td><td>43</td></tr><tr><th>7</th><td>C008</td><td>Nour Tarek</td><td>Tanta</td><td>25</td></tr><tr><th>8</th><td>C009</td><td>Dina Fathy</td><td>Cairo</td><td>51</td></tr><tr><th>9</th><td>C010</td><td>Karim Salah</td><td>Alexandria</td><td>49</td></tr><tr><th>10</th><td>C011</td><td>Mariam Ezz</td><td>Alexandria</td><td>59</td></tr><tr><th>11</th><td>C012</td><td>Tamer Wael</td><td>Luxor</td><td>51</td></tr><tr><th>12</th><td>C013</td><td>Rana Gamal</td><td>Giza</td><td>35</td></tr><tr><th>13</th><td>C014</td><td>Mahmoud Fouad</td><td>Aswan</td><td>61</td></tr><tr><th>14</th><td>C015</td><td>Salma Ashraf</td><td>Alexandria</td><td>37</td></tr><tr><th>15</th><td>C016</td><td>Khaled Ibrahim</td><td>Cairo</td><td>33</td></tr><tr><th>16</th><td>C017</td><td>Heba Mansour</td><td>Giza</td><td>58</td></tr><tr><th>17</th><td>C018</td><td>Ali Zaki</td><td>Cairo</td><td>35</td></tr><tr><th>18</th><td>C019</td><td>Noha Sherif</td><td>Aswan</td><td>22</td></tr><tr><th>19</th><td>C020</td><td>Mostafa Reda</td><td>Giza</td><td>39</td></tr><tr><th>20</th><td>C021</td><td>Aya Hussein</td><td>Tanta</td><td>54</td></tr><tr><th>21</th><td>C022</td><td>Tarek Nasser</td><td>Alexandria</td><td>27</td></tr><tr><th>22</th><td>C023</td><td>Farida Magdy</td><td>Port Said</td><td>39</td></tr><tr><th>23</th><td>C024</td><td>Amr Lotfy</td><td>Luxor</td><td>24</td></tr><tr><th>24</th><td>C025</td><td>Yasmin Badr</td><td>Tanta</td><td>49</td></tr></tbody></table>
+
+</details>
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Customer_ID</th><th>Product_ID</th><th>Quantity</th><th>Order_Date</th></tr></thead><tbody><tr><th>0</th><td>ORD-1001</td><td>C031</td><td>P003</td><td>3</td><td>2025-01-02</td></tr><tr><th>1</th><td>ORD-1002</td><td>C008</td><td>P007</td><td>2</td><td>2025-01-02</td></tr><tr><th>2</th><td>ORD-1003</td><td>C005</td><td>P003</td><td>3</td><td>2025-01-05</td></tr><tr><th>3</th><td>ORD-1004</td><td>C013</td><td>P009</td><td>1</td><td>2025-01-06</td></tr><tr><th>4</th><td>ORD-1005</td><td>C015</td><td>P006</td><td>2</td><td>2025-01-06</td></tr><tr><th>...</th><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr><tr><th>95</th><td>ORD-1096</td><td>C003</td><td>P005</td><td>3</td><td>2025-12-20</td></tr><tr><th>96</th><td>ORD-1097</td><td>C002</td><td>P009</td><td>1</td><td>2025-12-24</td></tr><tr><th>97</th><td>ORD-1098</td><td>C017</td><td>P008</td><td>2</td><td>2025-12-24</td></tr><tr><th>98</th><td>ORD-1099</td><td>C016</td><td>P006</td><td>3</td><td>2025-12-30</td></tr><tr><th>99</th><td>ORD-1100</td><td>C016</td><td>P003</td><td>1</td><td>2025-12-31</td></tr></tbody></table>
+<p>100 rows × 5 columns</p>
+
+#### 19.1 Introduction to Combining DataFrames
+
+Real-world data is often stored in multiple tables. For example, customer details, order transactions, and product information may be stored separately.
+
+Pandas provides two common ways to combine DataFrames:
+
+| Method | Main Purpose | Typical Example |
+|---|---|---|
+| `concat()` | Stack or align DataFrames | Combine January and February sales |
+| `merge()` | Match rows using common key columns | Add customer details to each order |
+
+##### Understanding Keys
+
+- **Primary Key:** A column that uniquely identifies each record in a table. For example, `Customer_ID` in Customers.
+- **Foreign Key:** A column that refers to a primary key in another table. For example, `Customer_ID` in Orders.
+
+A key helps us connect related records across tables.
+
+#### 19.2 Concatenating DataFrames — `pd.concat()`
+
+`pd.concat()` combines DataFrames along a selected axis.
+
+##### 19.2.1 Row-wise Concatenation (`axis=0`)
+
+Row-wise concatenation places one DataFrame below another. It is useful when two datasets have the same columns, such as monthly sales files.
+
+```python
+# === Create Monthly Sales DataFrames
+january = pd.DataFrame({
+    "Order_ID": [101, 102],
+    "Product": ["Laptop", "Mouse"],
+    "Sales": [15000, 500]
+})
+
+february = pd.DataFrame({
+    "Order_ID": [103, 104],
+    "Product": ["Keyboard", "Monitor"],
+    "Sales": [800, 6000]
+})
+```
+
+```python
+january
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Product</th><th>Sales</th></tr></thead><tbody><tr><th>0</th><td>101</td><td>Laptop</td><td>15000</td></tr><tr><th>1</th><td>102</td><td>Mouse</td><td>500</td></tr></tbody></table>
+
+```python
+february
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Product</th><th>Sales</th></tr></thead><tbody><tr><th>0</th><td>103</td><td>Keyboard</td><td>800</td></tr><tr><th>1</th><td>104</td><td>Monitor</td><td>6000</td></tr></tbody></table>
+
+```python
+months = pd.concat([january , february ])   # ظهر مشكلة ان الاندكس متكرر
+months
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Product</th><th>Sales</th></tr></thead><tbody><tr><th>0</th><td>101</td><td>Laptop</td><td>15000</td></tr><tr><th>1</th><td>102</td><td>Mouse</td><td>500</td></tr><tr><th>0</th><td>103</td><td>Keyboard</td><td>800</td></tr><tr><th>1</th><td>104</td><td>Monitor</td><td>6000</td></tr></tbody></table>
+
+```python
+months = pd.concat([january , february ] , ignore_index=True)
+months
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Product</th><th>Sales</th></tr></thead><tbody><tr><th>0</th><td>101</td><td>Laptop</td><td>15000</td></tr><tr><th>1</th><td>102</td><td>Mouse</td><td>500</td></tr><tr><th>2</th><td>103</td><td>Keyboard</td><td>800</td></tr><tr><th>3</th><td>104</td><td>Monitor</td><td>6000</td></tr></tbody></table>
+
+```python
+months[["Order_ID"]]
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th></tr></thead><tbody><tr><th>0</th><td>101</td></tr><tr><th>1</th><td>102</td></tr><tr><th>2</th><td>103</td></tr><tr><th>3</th><td>104</td></tr></tbody></table>
+
+```python
+months = pd.concat([january , february ] , axis=1)   # column-wise concatenation -> انك تحط الاعمدة جنب بعض
+months
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Product</th><th>Sales</th><th>Order_ID</th><th>Product</th><th>Sales</th></tr></thead><tbody><tr><th>0</th><td>101</td><td>Laptop</td><td>15000</td><td>103</td><td>Keyboard</td><td>800</td></tr><tr><th>1</th><td>102</td><td>Mouse</td><td>500</td><td>104</td><td>Monitor</td><td>6000</td></tr></tbody></table>
+
+```python
+months["Order_ID"]
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Order_ID</th></tr></thead><tbody><tr><th>0</th><td>101</td><td>103</td></tr><tr><th>1</th><td>102</td><td>104</td></tr></tbody></table>
+
+```python
+first_quarter = pd.concat([january, february], axis=0)
+first_quarter
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Product</th><th>Sales</th></tr></thead><tbody><tr><th>0</th><td>101</td><td>Laptop</td><td>15000</td></tr><tr><th>1</th><td>102</td><td>Mouse</td><td>500</td></tr><tr><th>0</th><td>103</td><td>Keyboard</td><td>800</td></tr><tr><th>1</th><td>104</td><td>Monitor</td><td>6000</td></tr></tbody></table>
+
+Notice that the original row indexes are preserved by default. Use `ignore_index=True` when you want Pandas to create a new sequential index.
+
+```python
+# === Reset the Index During Concatenation
+first_quarter = pd.concat([january, february], ignore_index=True, axis=0)
+
+first_quarter
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Product</th><th>Sales</th></tr></thead><tbody><tr><th>0</th><td>101</td><td>Laptop</td><td>15000</td></tr><tr><th>1</th><td>102</td><td>Mouse</td><td>500</td></tr><tr><th>2</th><td>103</td><td>Keyboard</td><td>800</td></tr><tr><th>3</th><td>104</td><td>Monitor</td><td>6000</td></tr></tbody></table>
+
+Another Example :
+
+```python
+exam1 = pd.DataFrame({
+    "Name":["Ali","Ahmed","Osama"],
+    "Grade":[99,90,88]
+})
+
+exam2 = pd.DataFrame({
+    "Name":["Ali","Ahmed","Osama"],
+    "Grade":[100,95,80]
+})
+```
+
+```python
+exam1
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Name</th><th>Grade</th></tr></thead><tbody><tr><th>0</th><td>Ali</td><td>99</td></tr><tr><th>1</th><td>Ahmed</td><td>90</td></tr><tr><th>2</th><td>Osama</td><td>88</td></tr></tbody></table>
+
+```python
+exam2
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Name</th><th>Grade</th></tr></thead><tbody><tr><th>0</th><td>Ali</td><td>100</td></tr><tr><th>1</th><td>Ahmed</td><td>95</td></tr><tr><th>2</th><td>Osama</td><td>80</td></tr></tbody></table>
+
+```python
+exams =pd.concat([exam1,exam2], ignore_index=True, axis=0)
+exams
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Name</th><th>Grade</th></tr></thead><tbody><tr><th>0</th><td>Ali</td><td>99</td></tr><tr><th>1</th><td>Ahmed</td><td>90</td></tr><tr><th>2</th><td>Osama</td><td>88</td></tr><tr><th>3</th><td>Ali</td><td>100</td></tr><tr><th>4</th><td>Ahmed</td><td>95</td></tr><tr><th>5</th><td>Osama</td><td>80</td></tr></tbody></table>
+
+##### 19.2.2 Column-wise Concatenation (`axis=1`)
+
+Column-wise concatenation places DataFrames beside each other. Pandas aligns rows using their index labels, not by matching a key column.
+
+```python
+# === Create Two DataFrames with Matching Indexes
+customer_info = pd.DataFrame({
+    "Customer_Name": ["Ali", "Mona", "Omar"]
+}, index=[0, 1, 2])
+
+customer_city = pd.DataFrame({
+    "City": ["Cairo", "Giza", "Alexandria"]
+}, index=[0, 1, 2])
+
+# === Concatenate Columns
+customer_details = pd.concat([customer_info, customer_city], axis=1)
+
+display(customer_details)
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Customer_Name</th><th>City</th></tr></thead><tbody><tr><th>0</th><td>Ali</td><td>Cairo</td></tr><tr><th>1</th><td>Mona</td><td>Giza</td></tr><tr><th>2</th><td>Omar</td><td>Alexandria</td></tr></tbody></table>
+
+Another Example:
+
+```python
+Students = pd.DataFrame({
+    "Name":["Ali","Ahmed","Osama"]
+}, index=["102","103","104"])
+
+Grades = pd.DataFrame({
+    "Grades":[100,89,20]
+}, index=["102","103","104"])
+
+students_grades = pd.concat([Students,Grades], axis=1)
+students_grades
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Name</th><th>Grades</th></tr></thead><tbody><tr><th>102</th><td>Ali</td><td>100</td></tr><tr><th>103</th><td>Ahmed</td><td>89</td></tr><tr><th>104</th><td>Osama</td><td>20</td></tr></tbody></table>
+
+##### 19.2.3 When Should You Use Concat?
+
+Use `concat()` when you need to:
+- Append records from multiple files with the same structure.
+- Combine monthly or yearly datasets.
+- Place related columns side by side when their indexes already align.
+
+**Important:** `concat()` does not match records using a customer or product key. For key-based matching, use `merge()`.
+
+##### Practice — Concat
+
+```python
+# =====================================
+# Concat - Q1
+# =====================================
+#
+# Question:
+# Create two DataFrames named march and april, each containing Order_ID and Sales columns. Concatenate them row-wise and reset the index.
+#
+# Expected Output:
+# One DataFrame containing all records from both months, with a sequential index starting at 0.
+```
+
+```python
+import pandas as pd
+import numpy as np
+
+month_march= pd.DataFrame({"order_ID":[1,2],"sales":[100,200]})
+
+month_april= pd.DataFrame({"order_ID":[3,4],"sales":[300,500]})
+
+g=pd.concat([month_march,month_april],ignore_index=True)
+g
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>order_ID</th><th>sales</th></tr></thead><tbody><tr><th>0</th><td>1</td><td>100</td></tr><tr><th>1</th><td>2</td><td>200</td></tr><tr><th>2</th><td>3</td><td>300</td></tr><tr><th>3</th><td>4</td><td>500</td></tr></tbody></table>
+
+#### 19.3 Understanding Merge — `pd.merge()`
+
+`pd.merge()` combines DataFrames by matching values in one or more key columns.
+
+Basic syntax:
+
+```python
+pd.merge(
+    left_dataframe,
+    right_dataframe,
+    on="key_column",
+    how="inner"
+)
+```
+
+- `left`: the first DataFrame.
+- `right`: the second DataFrame.
+- `on`: the column used to match records when it exists in both DataFrames.
+- `how`: the type of join to perform.
+
+##### 19.3.1 Merge Customers and Orders
+
+Both tables contain `Customer_ID`. We can use it to add customer details to order records.
+
+```python
+print(customers.columns)
+print(orders.columns)
+```
+
+**Output:**
+
+```text
+Index(['Customer_ID', 'Customer_Name', 'City', 'Age'], dtype='object')
+Index(['Order_ID', 'Customer_ID', 'Product_ID', 'Quantity', 'Order_Date'], dtype='object')
+```
+
+```python
+# === Merge Customers with Orders
+customers_orders = pd.merge(customers , orders)
+
+customers_orders
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Customer_ID</th><th>Customer_Name</th><th>City</th><th>Age</th><th>Order_ID</th><th>Product_ID</th><th>Quantity</th><th>Order_Date</th></tr></thead><tbody><tr><th>0</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1029</td><td>P009</td><td>3</td><td>2025-03-15</td></tr><tr><th>1</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1042</td><td>P008</td><td>4</td><td>2025-06-12</td></tr><tr><th>2</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1063</td><td>P009</td><td>4</td><td>2025-09-12</td></tr><tr><th>3</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1072</td><td>P009</td><td>4</td><td>2025-10-11</td></tr><tr><th>4</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1095</td><td>P007</td><td>2</td><td>2025-12-20</td></tr><tr><th>...</th><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr><tr><th>89</th><td>C021</td><td>Aya Hussein</td><td>Tanta</td><td>54</td><td>ORD-1006</td><td>P006</td><td>2</td><td>2025-01-09</td></tr><tr><th>90</th><td>C021</td><td>Aya Hussein</td><td>Tanta</td><td>54</td><td>ORD-1078</td><td>P006</td><td>1</td><td>2025-10-27</td></tr><tr><th>91</th><td>C022</td><td>Tarek Nasser</td><td>Alexandria</td><td>27</td><td>ORD-1066</td><td>P007</td><td>1</td><td>2025-09-26</td></tr><tr><th>92</th><td>C022</td><td>Tarek Nasser</td><td>Alexandria</td><td>27</td><td>ORD-1070</td><td>P008</td><td>2</td><td>2025-10-09</td></tr><tr><th>93</th><td>C022</td><td>Tarek Nasser</td><td>Alexandria</td><td>27</td><td>ORD-1086</td><td>P010</td><td>2</td><td>2025-11-12</td></tr></tbody></table>
+<p>94 rows × 8 columns</p>
+
+```python
+customers_orders = pd.merge(customers , orders, on="Customer_ID")
+customers_orders
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Customer_ID</th><th>Customer_Name</th><th>City</th><th>Age</th><th>Order_ID</th><th>Product_ID</th><th>Quantity</th><th>Order_Date</th></tr></thead><tbody><tr><th>0</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1029</td><td>P009</td><td>3</td><td>2025-03-15</td></tr><tr><th>1</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1042</td><td>P008</td><td>4</td><td>2025-06-12</td></tr><tr><th>2</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1063</td><td>P009</td><td>4</td><td>2025-09-12</td></tr><tr><th>3</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1072</td><td>P009</td><td>4</td><td>2025-10-11</td></tr><tr><th>4</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1095</td><td>P007</td><td>2</td><td>2025-12-20</td></tr><tr><th>...</th><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr><tr><th>89</th><td>C021</td><td>Aya Hussein</td><td>Tanta</td><td>54</td><td>ORD-1006</td><td>P006</td><td>2</td><td>2025-01-09</td></tr><tr><th>90</th><td>C021</td><td>Aya Hussein</td><td>Tanta</td><td>54</td><td>ORD-1078</td><td>P006</td><td>1</td><td>2025-10-27</td></tr><tr><th>91</th><td>C022</td><td>Tarek Nasser</td><td>Alexandria</td><td>27</td><td>ORD-1066</td><td>P007</td><td>1</td><td>2025-09-26</td></tr><tr><th>92</th><td>C022</td><td>Tarek Nasser</td><td>Alexandria</td><td>27</td><td>ORD-1070</td><td>P008</td><td>2</td><td>2025-10-09</td></tr><tr><th>93</th><td>C022</td><td>Tarek Nasser</td><td>Alexandria</td><td>27</td><td>ORD-1086</td><td>P010</td><td>2</td><td>2025-11-12</td></tr></tbody></table>
+<p>94 rows × 8 columns</p>
+
+```python
+# Merge Customers with Orders
+customer_orders = pd.merge(
+    orders,
+    customers,
+    on="Customer_ID",
+    how="inner"
+)
+
+display(customer_orders.head())
+print("Merged shape:", customer_orders.shape)
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Customer_ID</th><th>Product_ID</th><th>Quantity</th><th>Order_Date</th><th>Customer_Name</th><th>City</th><th>Age</th></tr></thead><tbody><tr><th>0</th><td>ORD-1002</td><td>C008</td><td>P007</td><td>2</td><td>2025-01-02</td><td>Nour Tarek</td><td>Tanta</td><td>25</td></tr><tr><th>1</th><td>ORD-1003</td><td>C005</td><td>P003</td><td>3</td><td>2025-01-05</td><td>Youssef Adel</td><td>Cairo</td><td>40</td></tr><tr><th>2</th><td>ORD-1004</td><td>C013</td><td>P009</td><td>1</td><td>2025-01-06</td><td>Rana Gamal</td><td>Giza</td><td>35</td></tr><tr><th>3</th><td>ORD-1005</td><td>C015</td><td>P006</td><td>2</td><td>2025-01-06</td><td>Salma Ashraf</td><td>Alexandria</td><td>37</td></tr><tr><th>4</th><td>ORD-1006</td><td>C021</td><td>P006</td><td>2</td><td>2025-01-09</td><td>Aya Hussein</td><td>Tanta</td><td>54</td></tr></tbody></table>
+
+```text
+Merged shape: (94, 8)
+```
+
+##### 19.3.2 Merge Orders and Products
+
+Both tables contain `Product_ID`. Matching this key adds product names, categories, and prices to each order.
+
+```python
+# === Merge Orders with Products
+print(customers.columns)
+print(orders.columns)
+print(products.columns)
+```
+
+**Output:**
+
+```text
+Index(['Customer_ID', 'Customer_Name', 'City', 'Age'], dtype='object')
+Index(['Order_ID', 'Customer_ID', 'Product_ID', 'Quantity', 'Order_Date'], dtype='object')
+Index(['Product_ID', 'Product_Name', 'Category', 'Unit_Price'], dtype='object')
+```
+
+```python
+orders_products = pd.merge(orders,products,on="Product_ID")
+orders_products
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Customer_ID</th><th>Product_ID</th><th>Quantity</th><th>Order_Date</th><th>Product_Name</th><th>Category</th><th>Unit_Price</th></tr></thead><tbody><tr><th>0</th><td>ORD-1001</td><td>C031</td><td>P003</td><td>3</td><td>2025-01-02</td><td>Headphones</td><td>Electronics</td><td>75.0</td></tr><tr><th>1</th><td>ORD-1002</td><td>C008</td><td>P007</td><td>2</td><td>2025-01-02</td><td>Sneakers</td><td>Fashion</td><td>65.0</td></tr><tr><th>2</th><td>ORD-1003</td><td>C005</td><td>P003</td><td>3</td><td>2025-01-05</td><td>Headphones</td><td>Electronics</td><td>75.0</td></tr><tr><th>3</th><td>ORD-1004</td><td>C013</td><td>P009</td><td>1</td><td>2025-01-06</td><td>T-Shirt</td><td>Fashion</td><td>18.0</td></tr><tr><th>4</th><td>ORD-1005</td><td>C015</td><td>P006</td><td>2</td><td>2025-01-06</td><td>Blender</td><td>Home &amp; Kitchen</td><td>45.0</td></tr><tr><th>...</th><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr><tr><th>90</th><td>ORD-1096</td><td>C003</td><td>P005</td><td>3</td><td>2025-12-20</td><td>Air Fryer</td><td>Home &amp; Kitchen</td><td>110.0</td></tr><tr><th>91</th><td>ORD-1097</td><td>C002</td><td>P009</td><td>1</td><td>2025-12-24</td><td>T-Shirt</td><td>Fashion</td><td>18.0</td></tr><tr><th>92</th><td>ORD-1098</td><td>C017</td><td>P008</td><td>2</td><td>2025-12-24</td><td>Jeans</td><td>Fashion</td><td>40.0</td></tr><tr><th>93</th><td>ORD-1099</td><td>C016</td><td>P006</td><td>3</td><td>2025-12-30</td><td>Blender</td><td>Home &amp; Kitchen</td><td>45.0</td></tr><tr><th>94</th><td>ORD-1100</td><td>C016</td><td>P003</td><td>1</td><td>2025-12-31</td><td>Headphones</td><td>Electronics</td><td>75.0</td></tr></tbody></table>
+<p>95 rows × 8 columns</p>
+
+```python
+#  Merge Orders with Products
+orders_products = pd.merge(
+    orders,
+    products,
+    on="Product_ID",
+    how="inner"
+)
+
+display(orders_products.head())
+print("Merged shape:", orders_products.shape)
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Customer_ID</th><th>Product_ID</th><th>Quantity</th><th>Order_Date</th><th>Product_Name</th><th>Category</th><th>Unit_Price</th></tr></thead><tbody><tr><th>0</th><td>ORD-1001</td><td>C031</td><td>P003</td><td>3</td><td>2025-01-02</td><td>Headphones</td><td>Electronics</td><td>75.0</td></tr><tr><th>1</th><td>ORD-1002</td><td>C008</td><td>P007</td><td>2</td><td>2025-01-02</td><td>Sneakers</td><td>Fashion</td><td>65.0</td></tr><tr><th>2</th><td>ORD-1003</td><td>C005</td><td>P003</td><td>3</td><td>2025-01-05</td><td>Headphones</td><td>Electronics</td><td>75.0</td></tr><tr><th>3</th><td>ORD-1004</td><td>C013</td><td>P009</td><td>1</td><td>2025-01-06</td><td>T-Shirt</td><td>Fashion</td><td>18.0</td></tr><tr><th>4</th><td>ORD-1005</td><td>C015</td><td>P006</td><td>2</td><td>2025-01-06</td><td>Blender</td><td>Home &amp; Kitchen</td><td>45.0</td></tr></tbody></table>
+
+```text
+Merged shape: (95, 8)
+```
+
+The merged result contains information from both tables for rows where the key values match. The next part explains what happens to unmatched records under different join types.
+
+##### Practice — Merge (Q1)
+
+```python
+# =====================================
+# Merge - Q1
+# =====================================
+#
+# Question:
+# Merge orders with customers using Customer_ID. Store the result in a variable named orders_with_customers.
+#
+# Expected Output:
+# A DataFrame containing order information and the matching customer details.
+```
+
+```python
+orders_with_customers = pd.merge(orders,customers,on="Customer_ID", how="inner")
+orders_with_customers
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Customer_ID</th><th>Product_ID</th><th>Quantity</th><th>Order_Date</th><th>Customer_Name</th><th>City</th><th>Age</th></tr></thead><tbody><tr><th>0</th><td>ORD-1002</td><td>C008</td><td>P007</td><td>2</td><td>2025-01-02</td><td>Nour Tarek</td><td>Tanta</td><td>25</td></tr><tr><th>1</th><td>ORD-1003</td><td>C005</td><td>P003</td><td>3</td><td>2025-01-05</td><td>Youssef Adel</td><td>Cairo</td><td>40</td></tr><tr><th>2</th><td>ORD-1004</td><td>C013</td><td>P009</td><td>1</td><td>2025-01-06</td><td>Rana Gamal</td><td>Giza</td><td>35</td></tr><tr><th>3</th><td>ORD-1005</td><td>C015</td><td>P006</td><td>2</td><td>2025-01-06</td><td>Salma Ashraf</td><td>Alexandria</td><td>37</td></tr><tr><th>4</th><td>ORD-1006</td><td>C021</td><td>P006</td><td>2</td><td>2025-01-09</td><td>Aya Hussein</td><td>Tanta</td><td>54</td></tr><tr><th>...</th><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr><tr><th>89</th><td>ORD-1096</td><td>C003</td><td>P005</td><td>3</td><td>2025-12-20</td><td>Omar Khaled</td><td>Aswan</td><td>35</td></tr><tr><th>90</th><td>ORD-1097</td><td>C002</td><td>P009</td><td>1</td><td>2025-12-24</td><td>Mona Samir</td><td>Alexandria</td><td>27</td></tr><tr><th>91</th><td>ORD-1098</td><td>C017</td><td>P008</td><td>2</td><td>2025-12-24</td><td>Heba Mansour</td><td>Giza</td><td>58</td></tr><tr><th>92</th><td>ORD-1099</td><td>C016</td><td>P006</td><td>3</td><td>2025-12-30</td><td>Khaled Ibrahim</td><td>Cairo</td><td>33</td></tr><tr><th>93</th><td>ORD-1100</td><td>C016</td><td>P003</td><td>1</td><td>2025-12-31</td><td>Khaled Ibrahim</td><td>Cairo</td><td>33</td></tr></tbody></table>
+<p>94 rows × 8 columns</p>
+
+##### Practice — Merge (Q2)
+
+```python
+# =====================================
+# Merge - Q2
+# =====================================
+#
+# Question:
+# Merge orders with products using Product_ID. Display only Order_ID, Product_Name, and Unit_Price.
+#
+# Expected Output:
+# A DataFrame showing each matched order with its product name and unit price.
+```
+
+```python
+orders=pd.read_csv("Orders.csv")
+customers=pd.read_csv("Customers.csv")
+products=pd.read_csv("Products.csv")
+
+table=pd.merge(orders, products, on="Product_ID")
+
+
+table[["Order_ID","Product_Name","Unit_Price"]]
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Product_Name</th><th>Unit_Price</th></tr></thead><tbody><tr><th>0</th><td>ORD-1001</td><td>Headphones</td><td>75.0</td></tr><tr><th>1</th><td>ORD-1002</td><td>Sneakers</td><td>65.0</td></tr><tr><th>2</th><td>ORD-1003</td><td>Headphones</td><td>75.0</td></tr><tr><th>3</th><td>ORD-1004</td><td>T-Shirt</td><td>18.0</td></tr><tr><th>4</th><td>ORD-1005</td><td>Blender</td><td>45.0</td></tr><tr><th>...</th><td>...</td><td>...</td><td>...</td></tr><tr><th>90</th><td>ORD-1096</td><td>Air Fryer</td><td>110.0</td></tr><tr><th>91</th><td>ORD-1097</td><td>T-Shirt</td><td>18.0</td></tr><tr><th>92</th><td>ORD-1098</td><td>Jeans</td><td>40.0</td></tr><tr><th>93</th><td>ORD-1099</td><td>Blender</td><td>45.0</td></tr><tr><th>94</th><td>ORD-1100</td><td>Headphones</td><td>75.0</td></tr></tbody></table>
+<p>95 rows × 3 columns</p>
+
+#### 19.4 Types of Joins
+
+The `how` parameter controls which records are retained during a merge.
+
+| Join Type | Records Retained |
+|---|---|
+| `inner` | Only matching keys from both DataFrames |
+| `left` | All rows from the left DataFrame and matching rows from the right |
+| `right` | All rows from the right DataFrame and matching rows from the left |
+| `outer` | All keys from both DataFrames |
+
+Unmatched columns are filled with `NaN`.
+
+##### 19.4.1 Inner Join
+
+Returns only records whose key exists in both DataFrames.
+
+```python
+# === Inner Join
+inner_customers_orders = pd.merge(customers, orders, on="Customer_ID", how="inner")
+
+display(inner_customers_orders.head())
+print("Rows:", len(inner_customers_orders))
+print(inner_customers_orders['Customer_ID'].value_counts())
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Customer_ID</th><th>Customer_Name</th><th>City</th><th>Age</th><th>Order_ID</th><th>Product_ID</th><th>Quantity</th><th>Order_Date</th></tr></thead><tbody><tr><th>0</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1029</td><td>P009</td><td>3</td><td>2025-03-15</td></tr><tr><th>1</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1042</td><td>P008</td><td>4</td><td>2025-06-12</td></tr><tr><th>2</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1063</td><td>P009</td><td>4</td><td>2025-09-12</td></tr><tr><th>3</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1072</td><td>P009</td><td>4</td><td>2025-10-11</td></tr><tr><th>4</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1095</td><td>P007</td><td>2</td><td>2025-12-20</td></tr></tbody></table>
+
+```text
+Rows: 94
+Customer_ID
+C018    9
+C013    8
+C007    7
+C010    7
+C015    7
+C019    6
+C016    5
+C001    5
+C002    4
+C003    4
+C004    4
+C008    4
+C017    3
+C005    3
+C022    3
+C014    3
+C011    3
+C009    3
+C021    2
+C012    2
+C006    1
+C020    1
+Name: count, dtype: int64
+```
+
+##### 19.4.2 Left Join
+
+Keeps every row from the left DataFrame. If no matching row exists in the right DataFrame, the right-side columns contain `NaN`.
+
+```python
+# === Left Join
+left_customers_orders = pd.merge(customers, orders, on="Customer_ID", how="left")
+left_customers_orders
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Customer_ID</th><th>Customer_Name</th><th>City</th><th>Age</th><th>Order_ID</th><th>Product_ID</th><th>Quantity</th><th>Order_Date</th></tr></thead><tbody><tr><th>0</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1029</td><td>P009</td><td>3.0</td><td>2025-03-15</td></tr><tr><th>1</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1042</td><td>P008</td><td>4.0</td><td>2025-06-12</td></tr><tr><th>2</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1063</td><td>P009</td><td>4.0</td><td>2025-09-12</td></tr><tr><th>3</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1072</td><td>P009</td><td>4.0</td><td>2025-10-11</td></tr><tr><th>4</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1095</td><td>P007</td><td>2.0</td><td>2025-12-20</td></tr><tr><th>...</th><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr><tr><th>92</th><td>C022</td><td>Tarek Nasser</td><td>Alexandria</td><td>27</td><td>ORD-1070</td><td>P008</td><td>2.0</td><td>2025-10-09</td></tr><tr><th>93</th><td>C022</td><td>Tarek Nasser</td><td>Alexandria</td><td>27</td><td>ORD-1086</td><td>P010</td><td>2.0</td><td>2025-11-12</td></tr><tr><th>94</th><td>C023</td><td>Farida Magdy</td><td>Port Said</td><td>39</td><td>NaN</td><td>NaN</td><td>NaN</td><td>NaN</td></tr><tr><th>95</th><td>C024</td><td>Amr Lotfy</td><td>Luxor</td><td>24</td><td>NaN</td><td>NaN</td><td>NaN</td><td>NaN</td></tr><tr><th>96</th><td>C025</td><td>Yasmin Badr</td><td>Tanta</td><td>49</td><td>NaN</td><td>NaN</td><td>NaN</td><td>NaN</td></tr></tbody></table>
+<p>97 rows × 8 columns</p>
+
+```python
+# left_customers_orders["Order_Date"].value_counts(dropna=False)
+```
+
+```python
+# === Left Join
+left_customers_orders = pd.merge(customers, orders, on="Customer_ID", how="left", indicator="From Table?")
+
+display(left_customers_orders.head())
+print("Rows:", len(left_customers_orders))
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Customer_ID</th><th>Customer_Name</th><th>City</th><th>Age</th><th>Order_ID</th><th>Product_ID</th><th>Quantity</th><th>Order_Date</th><th>From Table?</th></tr></thead><tbody><tr><th>0</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1029</td><td>P009</td><td>3.0</td><td>2025-03-15</td><td>both</td></tr><tr><th>1</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1042</td><td>P008</td><td>4.0</td><td>2025-06-12</td><td>both</td></tr><tr><th>2</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1063</td><td>P009</td><td>4.0</td><td>2025-09-12</td><td>both</td></tr><tr><th>3</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1072</td><td>P009</td><td>4.0</td><td>2025-10-11</td><td>both</td></tr><tr><th>4</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52</td><td>ORD-1095</td><td>P007</td><td>2.0</td><td>2025-12-20</td><td>both</td></tr></tbody></table>
+
+```text
+Rows: 97
+```
+
+##### 19.4.3 Right Join
+
+Keeps every row from the right DataFrame, including rows that have no matching key in the left DataFrame.
+
+```python
+# === Right Join
+right_customers_orders = pd.merge(customers, orders, on="Customer_ID", how="right")
+
+display(right_customers_orders.head())
+print("Rows:", len(right_customers_orders))
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Customer_ID</th><th>Customer_Name</th><th>City</th><th>Age</th><th>Order_ID</th><th>Product_ID</th><th>Quantity</th><th>Order_Date</th></tr></thead><tbody><tr><th>0</th><td>C031</td><td>NaN</td><td>NaN</td><td>NaN</td><td>ORD-1001</td><td>P003</td><td>3</td><td>2025-01-02</td></tr><tr><th>1</th><td>C008</td><td>Nour Tarek</td><td>Tanta</td><td>25.0</td><td>ORD-1002</td><td>P007</td><td>2</td><td>2025-01-02</td></tr><tr><th>2</th><td>C005</td><td>Youssef Adel</td><td>Cairo</td><td>40.0</td><td>ORD-1003</td><td>P003</td><td>3</td><td>2025-01-05</td></tr><tr><th>3</th><td>C013</td><td>Rana Gamal</td><td>Giza</td><td>35.0</td><td>ORD-1004</td><td>P009</td><td>1</td><td>2025-01-06</td></tr><tr><th>4</th><td>C015</td><td>Salma Ashraf</td><td>Alexandria</td><td>37.0</td><td>ORD-1005</td><td>P006</td><td>2</td><td>2025-01-06</td></tr></tbody></table>
+
+```text
+Rows: 100
+```
+
+##### 19.4.4 Outer Join
+
+Keeps all records from both DataFrames. Unmatched records from either side remain in the result, with missing values where no match exists.
+
+```python
+# === Outer Join
+outer_customers_orders = pd.merge(customers, orders, on="Customer_ID", how="outer")
+
+display(outer_customers_orders.head())
+print("Rows:", len(outer_customers_orders))
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Customer_ID</th><th>Customer_Name</th><th>City</th><th>Age</th><th>Order_ID</th><th>Product_ID</th><th>Quantity</th><th>Order_Date</th></tr></thead><tbody><tr><th>0</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52.0</td><td>ORD-1029</td><td>P009</td><td>3.0</td><td>2025-03-15</td></tr><tr><th>1</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52.0</td><td>ORD-1042</td><td>P008</td><td>4.0</td><td>2025-06-12</td></tr><tr><th>2</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52.0</td><td>ORD-1063</td><td>P009</td><td>4.0</td><td>2025-09-12</td></tr><tr><th>3</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52.0</td><td>ORD-1072</td><td>P009</td><td>4.0</td><td>2025-10-11</td></tr><tr><th>4</th><td>C001</td><td>Ahmed Hassan</td><td>Tanta</td><td>52.0</td><td>ORD-1095</td><td>P007</td><td>2.0</td><td>2025-12-20</td></tr></tbody></table>
+
+```text
+Rows: 103
+```
+
+##### 19.4.5 Compare Join Results
+
+Use the same two tables and compare the number of rows returned by each join type. The exact counts depend on the CSV data.
+
+```python
+# === Compare Join Types
+join_comparison = {
+    "Inner": len(pd.merge(customers, orders, on="Customer_ID", how="inner")),
+    "Left": len(pd.merge(customers, orders, on="Customer_ID", how="left")),
+    "Right": len(pd.merge(customers, orders, on="Customer_ID", how="right")),
+    "Outer": len(pd.merge(customers, orders, on="Customer_ID", how="outer"))
+}
+
+pd.DataFrame(
+    list(join_comparison.items()),
+    columns=["Join_Type", "Row_Count"]
+)
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Join_Type</th><th>Row_Count</th></tr></thead><tbody><tr><th>0</th><td>Inner</td><td>94</td></tr><tr><th>1</th><td>Left</td><td>97</td></tr><tr><th>2</th><td>Right</td><td>100</td></tr><tr><th>3</th><td>Outer</td><td>103</td></tr></tbody></table>
+
+##### Practice — Join Types (Q1)
+
+```python
+# =====================================
+# Join Types - Q1
+# =====================================
+#
+# Question:
+# Perform a left join between orders and products using Product_ID. Display Order_ID, Product_ID, and Product_Name.
+#
+# Expected Output:
+# All order records should remain, including orders whose Product_ID has no match.
+```
+
+```python
+left_orders_products = pd.merge(orders,products,on="Product_ID",how="left")
+left_orders_products[["Order_ID","Product_ID","Product_Name"]]
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Product_ID</th><th>Product_Name</th></tr></thead><tbody><tr><th>0</th><td>ORD-1001</td><td>P003</td><td>Headphones</td></tr><tr><th>1</th><td>ORD-1002</td><td>P007</td><td>Sneakers</td></tr><tr><th>2</th><td>ORD-1003</td><td>P003</td><td>Headphones</td></tr><tr><th>3</th><td>ORD-1004</td><td>P009</td><td>T-Shirt</td></tr><tr><th>4</th><td>ORD-1005</td><td>P006</td><td>Blender</td></tr><tr><th>...</th><td>...</td><td>...</td><td>...</td></tr><tr><th>95</th><td>ORD-1096</td><td>P005</td><td>Air Fryer</td></tr><tr><th>96</th><td>ORD-1097</td><td>P009</td><td>T-Shirt</td></tr><tr><th>97</th><td>ORD-1098</td><td>P008</td><td>Jeans</td></tr><tr><th>98</th><td>ORD-1099</td><td>P006</td><td>Blender</td></tr><tr><th>99</th><td>ORD-1100</td><td>P003</td><td>Headphones</td></tr></tbody></table>
+<p>100 rows × 3 columns</p>
+
+##### Practice — Join Types (Q2)
+
+```python
+# =====================================
+# Join Types - Q2
+# =====================================
+#
+# Question:
+# Perform an outer join between customers and orders using Customer_ID. Identify rows where the customer information is missing.
+#
+# Expected Output:
+# A result that retains all customer and order keys, including unmatched records.
+```
+
+```python
+right_customers_orders = pd.merge(customers,orders,on="Customer_ID",how="right")
+right_customers_orders
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Customer_ID</th><th>Customer_Name</th><th>City</th><th>Age</th><th>Order_ID</th><th>Product_ID</th><th>Quantity</th><th>Order_Date</th></tr></thead><tbody><tr><th>0</th><td>C031</td><td>NaN</td><td>NaN</td><td>NaN</td><td>ORD-1001</td><td>P003</td><td>3</td><td>2025-01-02</td></tr><tr><th>1</th><td>C008</td><td>Nour Tarek</td><td>Tanta</td><td>25.0</td><td>ORD-1002</td><td>P007</td><td>2</td><td>2025-01-02</td></tr><tr><th>2</th><td>C005</td><td>Youssef Adel</td><td>Cairo</td><td>40.0</td><td>ORD-1003</td><td>P003</td><td>3</td><td>2025-01-05</td></tr><tr><th>3</th><td>C013</td><td>Rana Gamal</td><td>Giza</td><td>35.0</td><td>ORD-1004</td><td>P009</td><td>1</td><td>2025-01-06</td></tr><tr><th>4</th><td>C015</td><td>Salma Ashraf</td><td>Alexandria</td><td>37.0</td><td>ORD-1005</td><td>P006</td><td>2</td><td>2025-01-06</td></tr><tr><th>...</th><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr><tr><th>95</th><td>C003</td><td>Omar Khaled</td><td>Aswan</td><td>35.0</td><td>ORD-1096</td><td>P005</td><td>3</td><td>2025-12-20</td></tr><tr><th>96</th><td>C002</td><td>Mona Samir</td><td>Alexandria</td><td>27.0</td><td>ORD-1097</td><td>P009</td><td>1</td><td>2025-12-24</td></tr><tr><th>97</th><td>C017</td><td>Heba Mansour</td><td>Giza</td><td>58.0</td><td>ORD-1098</td><td>P008</td><td>2</td><td>2025-12-24</td></tr><tr><th>98</th><td>C016</td><td>Khaled Ibrahim</td><td>Cairo</td><td>33.0</td><td>ORD-1099</td><td>P006</td><td>3</td><td>2025-12-30</td></tr><tr><th>99</th><td>C016</td><td>Khaled Ibrahim</td><td>Cairo</td><td>33.0</td><td>ORD-1100</td><td>P003</td><td>1</td><td>2025-12-31</td></tr></tbody></table>
+<p>100 rows × 8 columns</p>
+
+#### 19.5 Practical Project — Build an Integrated Sales Dataset
+
+In this project, we will combine the three business tables into one dataset that contains customer, order, and product information.
+
+We will use left joins starting from Orders so that every order remains visible, including orders with unmatched customer or product IDs.
+
+```python
+pd.merge(orders, products , on="Product_ID", how="left")
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Customer_ID</th><th>Product_ID</th><th>Quantity</th><th>Order_Date</th><th>Product_Name</th><th>Category</th><th>Unit_Price</th></tr></thead><tbody><tr><th>0</th><td>ORD-1001</td><td>C031</td><td>P003</td><td>3</td><td>2025-01-02</td><td>Headphones</td><td>Electronics</td><td>75.0</td></tr><tr><th>1</th><td>ORD-1002</td><td>C008</td><td>P007</td><td>2</td><td>2025-01-02</td><td>Sneakers</td><td>Fashion</td><td>65.0</td></tr><tr><th>2</th><td>ORD-1003</td><td>C005</td><td>P003</td><td>3</td><td>2025-01-05</td><td>Headphones</td><td>Electronics</td><td>75.0</td></tr><tr><th>3</th><td>ORD-1004</td><td>C013</td><td>P009</td><td>1</td><td>2025-01-06</td><td>T-Shirt</td><td>Fashion</td><td>18.0</td></tr><tr><th>4</th><td>ORD-1005</td><td>C015</td><td>P006</td><td>2</td><td>2025-01-06</td><td>Blender</td><td>Home &amp; Kitchen</td><td>45.0</td></tr><tr><th>...</th><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr><tr><th>95</th><td>ORD-1096</td><td>C003</td><td>P005</td><td>3</td><td>2025-12-20</td><td>Air Fryer</td><td>Home &amp; Kitchen</td><td>110.0</td></tr><tr><th>96</th><td>ORD-1097</td><td>C002</td><td>P009</td><td>1</td><td>2025-12-24</td><td>T-Shirt</td><td>Fashion</td><td>18.0</td></tr><tr><th>97</th><td>ORD-1098</td><td>C017</td><td>P008</td><td>2</td><td>2025-12-24</td><td>Jeans</td><td>Fashion</td><td>40.0</td></tr><tr><th>98</th><td>ORD-1099</td><td>C016</td><td>P006</td><td>3</td><td>2025-12-30</td><td>Blender</td><td>Home &amp; Kitchen</td><td>45.0</td></tr><tr><th>99</th><td>ORD-1100</td><td>C016</td><td>P003</td><td>1</td><td>2025-12-31</td><td>Headphones</td><td>Electronics</td><td>75.0</td></tr></tbody></table>
+<p>100 rows × 8 columns</p>
+
+```python
+# sales = pd.merge(
+#     customers,
+#     pd.merge(orders, products , on="Product_ID", how="left"),
+#     on="Customer_ID",
+#     how="left",
+#     indicator="Customer_Match"
+# )
+```
+
+```python
+# === Merge Orders with Customers
+sales = pd.merge(
+    orders,
+    customers,
+    on="Customer_ID",
+    how="left",
+    indicator="Customer_Match"
+)
+sales
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Customer_ID</th><th>Product_ID</th><th>Quantity</th><th>Order_Date</th><th>Customer_Name</th><th>City</th><th>Age</th><th>Customer_Match</th></tr></thead><tbody><tr><th>0</th><td>ORD-1001</td><td>C031</td><td>P003</td><td>3</td><td>2025-01-02</td><td>NaN</td><td>NaN</td><td>NaN</td><td>left_only</td></tr><tr><th>1</th><td>ORD-1002</td><td>C008</td><td>P007</td><td>2</td><td>2025-01-02</td><td>Nour Tarek</td><td>Tanta</td><td>25.0</td><td>both</td></tr><tr><th>2</th><td>ORD-1003</td><td>C005</td><td>P003</td><td>3</td><td>2025-01-05</td><td>Youssef Adel</td><td>Cairo</td><td>40.0</td><td>both</td></tr><tr><th>3</th><td>ORD-1004</td><td>C013</td><td>P009</td><td>1</td><td>2025-01-06</td><td>Rana Gamal</td><td>Giza</td><td>35.0</td><td>both</td></tr><tr><th>4</th><td>ORD-1005</td><td>C015</td><td>P006</td><td>2</td><td>2025-01-06</td><td>Salma Ashraf</td><td>Alexandria</td><td>37.0</td><td>both</td></tr><tr><th>...</th><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr><tr><th>95</th><td>ORD-1096</td><td>C003</td><td>P005</td><td>3</td><td>2025-12-20</td><td>Omar Khaled</td><td>Aswan</td><td>35.0</td><td>both</td></tr><tr><th>96</th><td>ORD-1097</td><td>C002</td><td>P009</td><td>1</td><td>2025-12-24</td><td>Mona Samir</td><td>Alexandria</td><td>27.0</td><td>both</td></tr><tr><th>97</th><td>ORD-1098</td><td>C017</td><td>P008</td><td>2</td><td>2025-12-24</td><td>Heba Mansour</td><td>Giza</td><td>58.0</td><td>both</td></tr><tr><th>98</th><td>ORD-1099</td><td>C016</td><td>P006</td><td>3</td><td>2025-12-30</td><td>Khaled Ibrahim</td><td>Cairo</td><td>33.0</td><td>both</td></tr><tr><th>99</th><td>ORD-1100</td><td>C016</td><td>P003</td><td>1</td><td>2025-12-31</td><td>Khaled Ibrahim</td><td>Cairo</td><td>33.0</td><td>both</td></tr></tbody></table>
+<p>100 rows × 9 columns</p>
+
+```python
+# === Merge the Result with Products
+sales = pd.merge(
+    sales,
+    products,
+    on="Product_ID",
+    how="left",
+    indicator="Product_Match"
+)
+
+sales
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Customer_ID</th><th>Product_ID</th><th>Quantity</th><th>Order_Date</th><th>Customer_Name</th><th>City</th><th>Age</th><th>Customer_Match</th><th>Product_Name</th><th>Category</th><th>Unit_Price</th><th>Product_Match</th></tr></thead><tbody><tr><th>0</th><td>ORD-1001</td><td>C031</td><td>P003</td><td>3</td><td>2025-01-02</td><td>NaN</td><td>NaN</td><td>NaN</td><td>left_only</td><td>Headphones</td><td>Electronics</td><td>75.0</td><td>both</td></tr><tr><th>1</th><td>ORD-1002</td><td>C008</td><td>P007</td><td>2</td><td>2025-01-02</td><td>Nour Tarek</td><td>Tanta</td><td>25.0</td><td>both</td><td>Sneakers</td><td>Fashion</td><td>65.0</td><td>both</td></tr><tr><th>2</th><td>ORD-1003</td><td>C005</td><td>P003</td><td>3</td><td>2025-01-05</td><td>Youssef Adel</td><td>Cairo</td><td>40.0</td><td>both</td><td>Headphones</td><td>Electronics</td><td>75.0</td><td>both</td></tr><tr><th>3</th><td>ORD-1004</td><td>C013</td><td>P009</td><td>1</td><td>2025-01-06</td><td>Rana Gamal</td><td>Giza</td><td>35.0</td><td>both</td><td>T-Shirt</td><td>Fashion</td><td>18.0</td><td>both</td></tr><tr><th>4</th><td>ORD-1005</td><td>C015</td><td>P006</td><td>2</td><td>2025-01-06</td><td>Salma Ashraf</td><td>Alexandria</td><td>37.0</td><td>both</td><td>Blender</td><td>Home &amp; Kitchen</td><td>45.0</td><td>both</td></tr><tr><th>...</th><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr><tr><th>95</th><td>ORD-1096</td><td>C003</td><td>P005</td><td>3</td><td>2025-12-20</td><td>Omar Khaled</td><td>Aswan</td><td>35.0</td><td>both</td><td>Air Fryer</td><td>Home &amp; Kitchen</td><td>110.0</td><td>both</td></tr><tr><th>96</th><td>ORD-1097</td><td>C002</td><td>P009</td><td>1</td><td>2025-12-24</td><td>Mona Samir</td><td>Alexandria</td><td>27.0</td><td>both</td><td>T-Shirt</td><td>Fashion</td><td>18.0</td><td>both</td></tr><tr><th>97</th><td>ORD-1098</td><td>C017</td><td>P008</td><td>2</td><td>2025-12-24</td><td>Heba Mansour</td><td>Giza</td><td>58.0</td><td>both</td><td>Jeans</td><td>Fashion</td><td>40.0</td><td>both</td></tr><tr><th>98</th><td>ORD-1099</td><td>C016</td><td>P006</td><td>3</td><td>2025-12-30</td><td>Khaled Ibrahim</td><td>Cairo</td><td>33.0</td><td>both</td><td>Blender</td><td>Home &amp; Kitchen</td><td>45.0</td><td>both</td></tr><tr><th>99</th><td>ORD-1100</td><td>C016</td><td>P003</td><td>1</td><td>2025-12-31</td><td>Khaled Ibrahim</td><td>Cairo</td><td>33.0</td><td>both</td><td>Headphones</td><td>Electronics</td><td>75.0</td><td>both</td></tr></tbody></table>
+<p>100 rows × 13 columns</p>
+
+##### 19.5.1 Identify Unmatched Records
+
+The indicator columns show whether each order found a matching customer and product record.
+
+```python
+# === Count Customer Match Status
+print("Customer matching status:")
+sales["Customer_Match"].value_counts(dropna=False)
+```
+
+**Output:**
+
+```text
+Customer matching status:
+```
+
+<table><thead><tr><th></th><th>count</th></tr><tr><th>Customer_Match</th><th></th></tr></thead><tbody><tr><th>both</th><td>94</td></tr><tr><th>left_only</th><td>6</td></tr><tr><th>right_only</th><td>0</td></tr></tbody></table>
+
+```python
+# === Count Product Match Status
+print("Product matching status:")
+sales["Product_Match"].value_counts(dropna=False)
+```
+
+**Output:**
+
+```text
+Product matching status:
+```
+
+<table><thead><tr><th></th><th>count</th></tr><tr><th>Product_Match</th><th></th></tr></thead><tbody><tr><th>both</th><td>95</td></tr><tr><th>left_only</th><td>5</td></tr><tr><th>right_only</th><td>0</td></tr></tbody></table>
+
+```python
+# === Display Orders with Unmatched Customers
+unmatched_customers = sales[sales["Customer_Match"] == "left_only"]
+unmatched_customers[["Order_ID", "Customer_ID", "Customer_Match"]]
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Customer_ID</th><th>Customer_Match</th></tr></thead><tbody><tr><th>0</th><td>ORD-1001</td><td>C031</td><td>left_only</td></tr><tr><th>25</th><td>ORD-1026</td><td>C030</td><td>left_only</td></tr><tr><th>37</th><td>ORD-1038</td><td>C027</td><td>left_only</td></tr><tr><th>43</th><td>ORD-1044</td><td>C028</td><td>left_only</td></tr><tr><th>70</th><td>ORD-1071</td><td>C026</td><td>left_only</td></tr><tr><th>72</th><td>ORD-1073</td><td>C026</td><td>left_only</td></tr></tbody></table>
+
+```python
+# === Display Orders with Unmatched Products
+unmatched_products = sales[sales["Product_Match"] == "left_only"]
+unmatched_products[["Order_ID", "Product_ID", "Product_Match"]]
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Product_ID</th><th>Product_Match</th></tr></thead><tbody><tr><th>7</th><td>ORD-1008</td><td>P020</td><td>left_only</td></tr><tr><th>15</th><td>ORD-1016</td><td>P014</td><td>left_only</td></tr><tr><th>76</th><td>ORD-1077</td><td>P013</td><td>left_only</td></tr><tr><th>81</th><td>ORD-1082</td><td>P015</td><td>left_only</td></tr><tr><th>88</th><td>ORD-1089</td><td>P013</td><td>left_only</td></tr></tbody></table>
+
+##### 19.5.2 Calculate Revenue
+
+Revenue is calculated by multiplying the quantity ordered by the unit price.
+
+If a product ID is unmatched, its unit price and revenue will remain missing until the product information is corrected.
+
+```python
+# === Calculate Revenue
+sales["Revenue"] = sales["Quantity"] * sales["Unit_Price"]
+
+sales[[ "Order_ID", "Customer_Name", "Product_Name",
+        "Quantity", "Unit_Price", "Revenue" ]].head(10)
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Customer_Name</th><th>Product_Name</th><th>Quantity</th><th>Unit_Price</th><th>Revenue</th></tr></thead><tbody><tr><th>0</th><td>ORD-1001</td><td>NaN</td><td>Headphones</td><td>3</td><td>75.0</td><td>225.0</td></tr><tr><th>1</th><td>ORD-1002</td><td>Nour Tarek</td><td>Sneakers</td><td>2</td><td>65.0</td><td>130.0</td></tr><tr><th>2</th><td>ORD-1003</td><td>Youssef Adel</td><td>Headphones</td><td>3</td><td>75.0</td><td>225.0</td></tr><tr><th>3</th><td>ORD-1004</td><td>Rana Gamal</td><td>T-Shirt</td><td>1</td><td>18.0</td><td>18.0</td></tr><tr><th>4</th><td>ORD-1005</td><td>Salma Ashraf</td><td>Blender</td><td>2</td><td>45.0</td><td>90.0</td></tr><tr><th>5</th><td>ORD-1006</td><td>Aya Hussein</td><td>Blender</td><td>2</td><td>45.0</td><td>90.0</td></tr><tr><th>6</th><td>ORD-1007</td><td>Karim Salah</td><td>Air Fryer</td><td>4</td><td>110.0</td><td>440.0</td></tr><tr><th>7</th><td>ORD-1008</td><td>Sara Ahmed</td><td>NaN</td><td>2</td><td>NaN</td><td>NaN</td></tr><tr><th>8</th><td>ORD-1009</td><td>Noha Sherif</td><td>Blender</td><td>1</td><td>45.0</td><td>45.0</td></tr><tr><th>9</th><td>ORD-1010</td><td>Mahmoud Fouad</td><td>Headphones</td><td>2</td><td>75.0</td><td>150.0</td></tr></tbody></table>
+
+```python
+sales.columns
+```
+
+**Output:**
+
+```text
+Index(['Order_ID', 'Customer_ID', 'Product_ID', 'Quantity', 'Order_Date',
+       'Customer_Name', 'City', 'Age', 'Customer_Match', 'Product_Name',
+       'Category', 'Unit_Price', 'Product_Match', 'Revenue'],
+      dtype='object')
+```
+
+##### 19.5.3 Create the Final Integrated Dataset
+
+Select the most useful columns for a sales analysis dataset.
+
+```python
+# === Select Final Columns
+final_sales = sales[[
+    "Order_ID",
+    "Order_Date",
+    "Customer_ID",
+    "Customer_Name",
+    "City",
+    "Product_ID",
+    "Product_Name",
+    "Category",
+    "Quantity",
+    "Unit_Price",
+    "Revenue",
+    "Customer_Match",
+    "Product_Match"
+]].copy()
+
+display(final_sales.head())
+print("Final dataset shape:", final_sales.shape)
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Order_ID</th><th>Order_Date</th><th>Customer_ID</th><th>Customer_Name</th><th>City</th><th>Product_ID</th><th>Product_Name</th><th>Category</th><th>Quantity</th><th>Unit_Price</th><th>Revenue</th><th>Customer_Match</th><th>Product_Match</th></tr></thead><tbody><tr><th>0</th><td>ORD-1001</td><td>2025-01-02</td><td>C031</td><td>NaN</td><td>NaN</td><td>P003</td><td>Headphones</td><td>Electronics</td><td>3</td><td>75.0</td><td>225.0</td><td>left_only</td><td>both</td></tr><tr><th>1</th><td>ORD-1002</td><td>2025-01-02</td><td>C008</td><td>Nour Tarek</td><td>Tanta</td><td>P007</td><td>Sneakers</td><td>Fashion</td><td>2</td><td>65.0</td><td>130.0</td><td>both</td><td>both</td></tr><tr><th>2</th><td>ORD-1003</td><td>2025-01-05</td><td>C005</td><td>Youssef Adel</td><td>Cairo</td><td>P003</td><td>Headphones</td><td>Electronics</td><td>3</td><td>75.0</td><td>225.0</td><td>both</td><td>both</td></tr><tr><th>3</th><td>ORD-1004</td><td>2025-01-06</td><td>C013</td><td>Rana Gamal</td><td>Giza</td><td>P009</td><td>T-Shirt</td><td>Fashion</td><td>1</td><td>18.0</td><td>18.0</td><td>both</td><td>both</td></tr><tr><th>4</th><td>ORD-1005</td><td>2025-01-06</td><td>C015</td><td>Salma Ashraf</td><td>Alexandria</td><td>P006</td><td>Blender</td><td>Home &amp; Kitchen</td><td>2</td><td>45.0</td><td>90.0</td><td>both</td><td>both</td></tr></tbody></table>
+
+```text
+Final dataset shape: (100, 13)
+```
+
+##### 19.5.4 Simple Business Analysis
+
+Use the integrated dataset to answer a few business questions. These are examples of analysis made possible after combining the tables.
+
+```python
+# === Total Revenue
+print("Total Revenue:", final_sales["Revenue"].sum())
+
+# === Revenue by Product Category
+revenue_by_category = (
+    final_sales.groupby("Category", dropna=False)["Revenue"]
+    .sum()
+    .sort_values(ascending=False)
+)
+
+display(revenue_by_category)
+
+# === Quantity Sold by Product
+quantity_by_product = (
+    final_sales.groupby("Product_Name", dropna=False)["Quantity"]
+    .sum()
+    .sort_values(ascending=False)
+)
+
+display(quantity_by_product)
+
+# === Orders by City
+orders_by_city = (
+    final_sales.groupby("City", dropna=False)["Order_ID"]
+    .nunique()
+    .sort_values(ascending=False)
+)
+
+display(orders_by_city)
+```
+
+**Output:**
+
+```text
+Total Revenue: 16217.0
+```
+
+<table><thead><tr><th></th><th>Revenue</th></tr><tr><th>Category</th><th></th></tr></thead><tbody><tr><th>Electronics</th><td>9375.0</td></tr><tr><th>Fashion</th><td>3002.0</td></tr><tr><th>Home &amp; Kitchen</th><td>2860.0</td></tr><tr><th>Books</th><td>980.0</td></tr><tr><th>NaN</th><td>0.0</td></tr></tbody></table>
+
+<table><thead><tr><th></th><th>Quantity</th></tr><tr><th>Product_Name</th><th></th></tr></thead><tbody><tr><th>T-Shirt</th><td>39</td></tr><tr><th>Headphones</th><td>33</td></tr><tr><th>Textbook</th><td>28</td></tr><tr><th>Jeans</th><td>25</td></tr><tr><th>Blender</th><td>22</td></tr><tr><th>Sneakers</th><td>20</td></tr><tr><th>Air Fryer</th><td>17</td></tr><tr><th>Smartwatch</th><td>13</td></tr><tr><th>NaN</th><td>10</td></tr><tr><th>Smartphone</th><td>4</td></tr><tr><th>Laptop</th><td>3</td></tr></tbody></table>
+
+<table><thead><tr><th></th><th>Order_ID</th></tr><tr><th>City</th><th></th></tr></thead><tbody><tr><th>Alexandria</th><td>24</td></tr><tr><th>Cairo</th><td>20</td></tr><tr><th>Tanta</th><td>18</td></tr><tr><th>Aswan</th><td>13</td></tr><tr><th>Giza</th><td>12</td></tr><tr><th>NaN</th><td>6</td></tr><tr><th>Mansoura</th><td>4</td></tr><tr><th>Luxor</th><td>2</td></tr><tr><th>Port Said</th><td>1</td></tr></tbody></table>
+
+##### 19.5.5 Export the Integrated Dataset
+
+Save the final result as a new CSV file so it can be used in another analysis or visualization tool.
+
+```python
+# === Export Final Sales Dataset
+final_sales.to_csv("Integrated_Sales.csv", index=False)
+
+print("Integrated_Sales.csv has been created.")
+```
+
+**Output:**
+
+```text
+Integrated_Sales.csv has been created.
+```
+
+#### 19.6 Concat & Merge — Summary & Final Review
+
+##### Key Takeaways
+
+- `pd.concat()` stacks or aligns DataFrames along an axis.
+- `pd.merge()` combines related records using matching key columns.
+- `how` controls which records are retained during a merge.
+- `indicator=True` helps identify matched and unmatched records.
+- Combining separate tables can create a richer dataset for business analysis.
+
+##### Final Review Questions
+
+1. What is the main difference between `concat()` and `merge()`?
+2. What is the difference between `axis=0` and `axis=1` in `pd.concat()`?
+3. Which join type keeps all rows from the left DataFrame?
+4. What information does the `_merge` column provide when `indicator=True` is used?
+5. Why is it useful to validate a one-to-many relationship when merging Customers and Orders?
+
+Try to answer these questions without looking back at the examples.
+
+## 20. Correlation in Pandas
+
+**Correlation** measures the strength and direction of the relationship between two numeric variables. The result is a **correlation coefficient** between `-1` and `1`.
+
+| Value | Meaning |
+|---|---|
+| Close to `1` | Strong positive relationship: when one variable increases, the other tends to increase |
+| Close to `-1` | Strong negative relationship: when one variable increases, the other tends to decrease |
+| Close to `0` | Little or no linear relationship |
+
+#### 20.1 `corr()` Basics
+
+| Function | Purpose |
+|---|---|
+| `df["col1"].corr(df["col2"])` | Correlation between two columns (returns one number) |
+| `df.corr(numeric_only=True)` | Correlation matrix between all numeric columns |
+
+```python
+study = pd.DataFrame({
+    "Name": ["Ali", "Mona", "Omar", "Sara", "Hany"],
+    "Study_Hours": [1, 2, 3, 4, 5],
+    "Score": [50, 55, 65, 70, 85],
+    "Absences": [8, 7, 5, 3, 1]
+})
+
+# Correlation between two columns
+print(study["Study_Hours"].corr(study["Score"]))
+```
+
+**Output:**
+
+```text
+0.9814954576223637
+```
+
+```python
+# Correlation matrix for all numeric columns
+print(study.corr(numeric_only=True))
+```
+
+**Output:**
+
+```text
+             Study_Hours     Score  Absences
+Study_Hours     1.000000  0.981495 -0.993884
+Score           0.981495  1.000000 -0.988244
+Absences       -0.993884 -0.988244  1.000000
+```
+
+##### Correlation Methods
+
+| Method | Use |
+|---|---|
+| `pearson` (default) | Linear relationship between numeric values |
+| `spearman` | Rank-based; relationships that move in one direction, even if not linear |
+| `kendall` | Rank-based; compares the order of pairs of values |
+
+```python
+print(round(study["Study_Hours"].corr(study["Score"], method="spearman"), 2))
+```
+
+**Output:**
+
+```text
+1.0
+```
+
+**Important notes:**
+- `corr()` works with numbers. A Yes/No column must first be converted to `1` / `0` using `map()`.
+- Correlation does not imply causation.
+- A value close to `0` means there is no *linear* relationship; another type of relationship may still exist.
+
+#### 20.2 Shopping Tasks — Load the Data
+
+- Load the Data
+- Display the First 5 Entries
+- Display the Last 5 Entries
+- View Dataset Information
+- Generate Descriptive Statistics (Numeric and Categorical Data)
+
+```python
+import pandas as pd
+import numpy as np
+```
+
+```python
+df = pd.read_csv("/content/shopping_trends (1).csv")
+df.head()
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Customer ID</th><th>Age</th><th>Gender</th><th>Item Purchased</th><th>Category</th><th>Purchase Amount (USD)</th><th>Location</th><th>Size</th><th>Color</th><th>Season</th><th>Review Rating</th><th>Subscription Status</th><th>Payment Method</th><th>Shipping Type</th><th>Discount Applied</th><th>Promo Code Used</th><th>Previous Purchases</th><th>Preferred Payment Method</th><th>Frequency of Purchases</th></tr></thead><tbody><tr><th>0</th><td>1</td><td>55</td><td>Male</td><td>Blouse</td><td>Clothing</td><td>53</td><td>Kentucky</td><td>L</td><td>Gray</td><td>Winter</td><td>3.1</td><td>Yes</td><td>Credit Card</td><td>Express</td><td>Yes</td><td>Yes</td><td>14</td><td>Venmo</td><td>Fortnightly</td></tr><tr><th>1</th><td>2</td><td>19</td><td>Male</td><td>Sweater</td><td>Clothing</td><td>64</td><td>Maine</td><td>L</td><td>Maroon</td><td>Winter</td><td>3.1</td><td>Yes</td><td>Bank Transfer</td><td>Express</td><td>Yes</td><td>Yes</td><td>2</td><td>Cash</td><td>Fortnightly</td></tr><tr><th>2</th><td>3</td><td>50</td><td>Male</td><td>Jeans</td><td>Clothing</td><td>73</td><td>Massachusetts</td><td>S</td><td>Maroon</td><td>Spring</td><td>3.1</td><td>Yes</td><td>Cash</td><td>Free Shipping</td><td>Yes</td><td>Yes</td><td>23</td><td>Credit Card</td><td>Weekly</td></tr><tr><th>3</th><td>4</td><td>21</td><td>Male</td><td>Sandals</td><td>Footwear</td><td>90</td><td>Rhode Island</td><td>M</td><td>Maroon</td><td>Spring</td><td>3.5</td><td>Yes</td><td>PayPal</td><td>Next Day Air</td><td>Yes</td><td>Yes</td><td>49</td><td>PayPal</td><td>Weekly</td></tr><tr><th>4</th><td>5</td><td>45</td><td>Male</td><td>Blouse</td><td>Clothing</td><td>49</td><td>Oregon</td><td>M</td><td>Turquoise</td><td>Spring</td><td>2.7</td><td>Yes</td><td>Cash</td><td>Free Shipping</td><td>Yes</td><td>Yes</td><td>31</td><td>PayPal</td><td>Annually</td></tr></tbody></table>
+
+```python
+df.tail()
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Customer ID</th><th>Age</th><th>Gender</th><th>Item Purchased</th><th>Category</th><th>Purchase Amount (USD)</th><th>Location</th><th>Size</th><th>Color</th><th>Season</th><th>Review Rating</th><th>Subscription Status</th><th>Payment Method</th><th>Shipping Type</th><th>Discount Applied</th><th>Promo Code Used</th><th>Previous Purchases</th><th>Preferred Payment Method</th><th>Frequency of Purchases</th></tr></thead><tbody><tr><th>3895</th><td>3896</td><td>40</td><td>Female</td><td>Hoodie</td><td>Clothing</td><td>28</td><td>Virginia</td><td>L</td><td>Turquoise</td><td>Summer</td><td>4.2</td><td>No</td><td>Cash</td><td>2-Day Shipping</td><td>No</td><td>No</td><td>32</td><td>Venmo</td><td>Weekly</td></tr><tr><th>3896</th><td>3897</td><td>52</td><td>Female</td><td>Backpack</td><td>Accessories</td><td>49</td><td>Iowa</td><td>L</td><td>White</td><td>Spring</td><td>4.5</td><td>No</td><td>PayPal</td><td>Store Pickup</td><td>No</td><td>No</td><td>41</td><td>Bank Transfer</td><td>Bi-Weekly</td></tr><tr><th>3897</th><td>3898</td><td>46</td><td>Female</td><td>Belt</td><td>Accessories</td><td>33</td><td>New Jersey</td><td>L</td><td>Green</td><td>Spring</td><td>2.9</td><td>No</td><td>Credit Card</td><td>Standard</td><td>No</td><td>No</td><td>24</td><td>Venmo</td><td>Quarterly</td></tr><tr><th>3898</th><td>3899</td><td>44</td><td>Female</td><td>Shoes</td><td>Footwear</td><td>77</td><td>Minnesota</td><td>S</td><td>Brown</td><td>Summer</td><td>3.8</td><td>No</td><td>PayPal</td><td>Express</td><td>No</td><td>No</td><td>24</td><td>Venmo</td><td>Weekly</td></tr><tr><th>3899</th><td>3900</td><td>52</td><td>Female</td><td>Handbag</td><td>Accessories</td><td>81</td><td>California</td><td>M</td><td>Beige</td><td>Spring</td><td>3.1</td><td>No</td><td>Bank Transfer</td><td>Store Pickup</td><td>No</td><td>No</td><td>33</td><td>Venmo</td><td>Quarterly</td></tr></tbody></table>
+
+```python
+df.sample()
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Customer ID</th><th>Age</th><th>Gender</th><th>Item Purchased</th><th>Category</th><th>Purchase Amount (USD)</th><th>Location</th><th>Size</th><th>Color</th><th>Season</th><th>Review Rating</th><th>Subscription Status</th><th>Payment Method</th><th>Shipping Type</th><th>Discount Applied</th><th>Promo Code Used</th><th>Previous Purchases</th><th>Preferred Payment Method</th><th>Frequency of Purchases</th></tr></thead><tbody><tr><th>1561</th><td>1562</td><td>50</td><td>Male</td><td>Scarf</td><td>Accessories</td><td>38</td><td>Mississippi</td><td>M</td><td>Indigo</td><td>Summer</td><td>3.8</td><td>No</td><td>Credit Card</td><td>Standard</td><td>Yes</td><td>Yes</td><td>2</td><td>Bank Transfer</td><td>Quarterly</td></tr></tbody></table>
+
+```python
+df.info()
+```
+
+**Output:**
+
+```text
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 3900 entries, 0 to 3899
+Data columns (total 19 columns):
+ #   Column                    Non-Null Count  Dtype  
+---  ------                    --------------  -----  
+ 0   Customer ID               3900 non-null   int64  
+ 1   Age                       3900 non-null   int64  
+ 2   Gender                    3900 non-null   object 
+ 3   Item Purchased            3900 non-null   object 
+ 4   Category                  3900 non-null   object 
+ 5   Purchase Amount (USD)     3900 non-null   int64  
+ 6   Location                  3900 non-null   object 
+ 7   Size                      3900 non-null   object 
+ 8   Color                     3900 non-null   object 
+ 9   Season                    3900 non-null   object 
+ 10  Review Rating             3900 non-null   float64
+ 11  Subscription Status       3900 non-null   object 
+ 12  Payment Method            3900 non-null   object 
+ 13  Shipping Type             3900 non-null   object 
+ 14  Discount Applied          3900 non-null   object 
+ 15  Promo Code Used           3900 non-null   object 
+ 16  Previous Purchases        3900 non-null   int64  
+ 17  Preferred Payment Method  3900 non-null   object 
+ 18  Frequency of Purchases    3900 non-null   object 
+dtypes: float64(1), int64(4), object(14)
+memory usage: 579.0+ KB
+```
+
+```python
+df.describe()
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Customer ID</th><th>Age</th><th>Purchase Amount (USD)</th><th>Review Rating</th><th>Previous Purchases</th></tr></thead><tbody><tr><th>count</th><td>3900.000000</td><td>3900.000000</td><td>3900.000000</td><td>3900.000000</td><td>3900.000000</td></tr><tr><th>mean</th><td>1950.500000</td><td>44.068462</td><td>59.764359</td><td>3.749949</td><td>25.351538</td></tr><tr><th>std</th><td>1125.977353</td><td>15.207589</td><td>23.685392</td><td>0.716223</td><td>14.447125</td></tr><tr><th>min</th><td>1.000000</td><td>18.000000</td><td>20.000000</td><td>2.500000</td><td>1.000000</td></tr><tr><th>25%</th><td>975.750000</td><td>31.000000</td><td>39.000000</td><td>3.100000</td><td>13.000000</td></tr><tr><th>50%</th><td>1950.500000</td><td>44.000000</td><td>60.000000</td><td>3.700000</td><td>25.000000</td></tr><tr><th>75%</th><td>2925.250000</td><td>57.000000</td><td>81.000000</td><td>4.400000</td><td>38.000000</td></tr><tr><th>max</th><td>3900.000000</td><td>70.000000</td><td>100.000000</td><td>5.000000</td><td>50.000000</td></tr></tbody></table>
+
+```python
+df.describe(include="number")
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Customer ID</th><th>Age</th><th>Purchase Amount (USD)</th><th>Review Rating</th><th>Previous Purchases</th></tr></thead><tbody><tr><th>count</th><td>3900.000000</td><td>3900.000000</td><td>3900.000000</td><td>3900.000000</td><td>3900.000000</td></tr><tr><th>mean</th><td>1950.500000</td><td>44.068462</td><td>59.764359</td><td>3.749949</td><td>25.351538</td></tr><tr><th>std</th><td>1125.977353</td><td>15.207589</td><td>23.685392</td><td>0.716223</td><td>14.447125</td></tr><tr><th>min</th><td>1.000000</td><td>18.000000</td><td>20.000000</td><td>2.500000</td><td>1.000000</td></tr><tr><th>25%</th><td>975.750000</td><td>31.000000</td><td>39.000000</td><td>3.100000</td><td>13.000000</td></tr><tr><th>50%</th><td>1950.500000</td><td>44.000000</td><td>60.000000</td><td>3.700000</td><td>25.000000</td></tr><tr><th>75%</th><td>2925.250000</td><td>57.000000</td><td>81.000000</td><td>4.400000</td><td>38.000000</td></tr><tr><th>max</th><td>3900.000000</td><td>70.000000</td><td>100.000000</td><td>5.000000</td><td>50.000000</td></tr></tbody></table>
+
+```python
+df.describe(include="O")
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Gender</th><th>Item Purchased</th><th>Category</th><th>Location</th><th>Size</th><th>Color</th><th>Season</th><th>Subscription Status</th><th>Payment Method</th><th>Shipping Type</th><th>Discount Applied</th><th>Promo Code Used</th><th>Preferred Payment Method</th><th>Frequency of Purchases</th></tr></thead><tbody><tr><th>count</th><td>3900</td><td>3900</td><td>3900</td><td>3900</td><td>3900</td><td>3900</td><td>3900</td><td>3900</td><td>3900</td><td>3900</td><td>3900</td><td>3900</td><td>3900</td><td>3900</td></tr><tr><th>unique</th><td>2</td><td>25</td><td>4</td><td>50</td><td>4</td><td>25</td><td>4</td><td>2</td><td>6</td><td>6</td><td>2</td><td>2</td><td>6</td><td>7</td></tr><tr><th>top</th><td>Male</td><td>Blouse</td><td>Clothing</td><td>Montana</td><td>M</td><td>Olive</td><td>Spring</td><td>No</td><td>Credit Card</td><td>Free Shipping</td><td>No</td><td>No</td><td>PayPal</td><td>Every 3 Months</td></tr><tr><th>freq</th><td>2652</td><td>171</td><td>1737</td><td>96</td><td>1755</td><td>177</td><td>999</td><td>2847</td><td>696</td><td>675</td><td>2223</td><td>2223</td><td>677</td><td>584</td></tr></tbody></table>
+
+```python
+df.shape
+```
+
+**Output:**
+
+```text
+(3900, 19)
+```
+
+```python
+df.columns
+```
+
+**Output:**
+
+```text
+Index(['Customer ID', 'Age', 'Gender', 'Item Purchased', 'Category',
+       'Purchase Amount (USD)', 'Location', 'Size', 'Color', 'Season',
+       'Review Rating', 'Subscription Status', 'Payment Method',
+       'Shipping Type', 'Discount Applied', 'Promo Code Used',
+       'Previous Purchases', 'Preferred Payment Method',
+       'Frequency of Purchases'],
+      dtype='object')
+```
+
+```python
+df.index
+```
+
+**Output:**
+
+```text
+RangeIndex(start=0, stop=3900, step=1)
+```
+
+```python
+df.dtypes
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>0</th></tr></thead><tbody><tr><th>Customer ID</th><td>int64</td></tr><tr><th>Age</th><td>int64</td></tr><tr><th>Gender</th><td>object</td></tr><tr><th>Item Purchased</th><td>object</td></tr><tr><th>Category</th><td>object</td></tr><tr><th>Purchase Amount (USD)</th><td>int64</td></tr><tr><th>Location</th><td>object</td></tr><tr><th>Size</th><td>object</td></tr><tr><th>Color</th><td>object</td></tr><tr><th>Season</th><td>object</td></tr><tr><th>Review Rating</th><td>float64</td></tr><tr><th>Subscription Status</th><td>object</td></tr><tr><th>Payment Method</th><td>object</td></tr><tr><th>Shipping Type</th><td>object</td></tr><tr><th>Discount Applied</th><td>object</td></tr><tr><th>Promo Code Used</th><td>object</td></tr><tr><th>Previous Purchases</th><td>int64</td></tr><tr><th>Preferred Payment Method</th><td>object</td></tr><tr><th>Frequency of Purchases</th><td>object</td></tr></tbody></table>
+
+#### 20.3 Shopping Tasks — Data Cleaning
+
+- Check and Resolve Duplicate Entries
+- Check and Handle Missing Values
+
+```python
+df.duplicated().sum()
+```
+
+**Output:**
+
+```text
+np.int64(0)
+```
+
+```python
+# حل التكرار
+df.drop_duplicates(inplace=True)
+df.duplicated().sum()
+```
+
+**Output:**
+
+```text
+np.int64(0)
+```
+
+```python
+df.isna().sum()
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>0</th></tr></thead><tbody><tr><th>Customer ID</th><td>0</td></tr><tr><th>Age</th><td>0</td></tr><tr><th>Gender</th><td>0</td></tr><tr><th>Item Purchased</th><td>0</td></tr><tr><th>Category</th><td>0</td></tr><tr><th>Purchase Amount (USD)</th><td>0</td></tr><tr><th>Location</th><td>0</td></tr><tr><th>Size</th><td>0</td></tr><tr><th>Color</th><td>0</td></tr><tr><th>Season</th><td>0</td></tr><tr><th>Review Rating</th><td>0</td></tr><tr><th>Subscription Status</th><td>0</td></tr><tr><th>Payment Method</th><td>0</td></tr><tr><th>Shipping Type</th><td>0</td></tr><tr><th>Discount Applied</th><td>0</td></tr><tr><th>Promo Code Used</th><td>0</td></tr><tr><th>Previous Purchases</th><td>0</td></tr><tr><th>Preferred Payment Method</th><td>0</td></tr><tr><th>Frequency of Purchases</th><td>0</td></tr></tbody></table>
+
+```python
+# حل المفقود
+df.dropna(inplace=True)
+df.isna().sum()
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>0</th></tr></thead><tbody><tr><th>Customer ID</th><td>0</td></tr><tr><th>Age</th><td>0</td></tr><tr><th>Gender</th><td>0</td></tr><tr><th>Item Purchased</th><td>0</td></tr><tr><th>Category</th><td>0</td></tr><tr><th>Purchase Amount (USD)</th><td>0</td></tr><tr><th>Location</th><td>0</td></tr><tr><th>Size</th><td>0</td></tr><tr><th>Color</th><td>0</td></tr><tr><th>Season</th><td>0</td></tr><tr><th>Review Rating</th><td>0</td></tr><tr><th>Subscription Status</th><td>0</td></tr><tr><th>Payment Method</th><td>0</td></tr><tr><th>Shipping Type</th><td>0</td></tr><tr><th>Discount Applied</th><td>0</td></tr><tr><th>Promo Code Used</th><td>0</td></tr><tr><th>Previous Purchases</th><td>0</td></tr><tr><th>Preferred Payment Method</th><td>0</td></tr><tr><th>Frequency of Purchases</th><td>0</td></tr></tbody></table>
+
+#### 20.4 Purchase Amount & Review Rating by Category
+
+```python
+# =====================================
+# Shopping Tasks - Q3
+# =====================================
+#
+# Question:
+# How does average purchase amount and average review rating compare across
+# the four product categories (Clothing, Footwear, Outerwear, Accessories)?
+```
+
+```python
+df.head()
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Customer ID</th><th>Age</th><th>Gender</th><th>Item Purchased</th><th>Category</th><th>Purchase Amount (USD)</th><th>Location</th><th>Size</th><th>Color</th><th>Season</th><th>Review Rating</th><th>Subscription Status</th><th>Payment Method</th><th>Shipping Type</th><th>Discount Applied</th><th>Promo Code Used</th><th>Previous Purchases</th><th>Preferred Payment Method</th><th>Frequency of Purchases</th></tr></thead><tbody><tr><th>0</th><td>1</td><td>55</td><td>Male</td><td>Blouse</td><td>Clothing</td><td>53</td><td>Kentucky</td><td>L</td><td>Gray</td><td>Winter</td><td>3.1</td><td>Yes</td><td>Credit Card</td><td>Express</td><td>Yes</td><td>Yes</td><td>14</td><td>Venmo</td><td>Fortnightly</td></tr><tr><th>1</th><td>2</td><td>19</td><td>Male</td><td>Sweater</td><td>Clothing</td><td>64</td><td>Maine</td><td>L</td><td>Maroon</td><td>Winter</td><td>3.1</td><td>Yes</td><td>Bank Transfer</td><td>Express</td><td>Yes</td><td>Yes</td><td>2</td><td>Cash</td><td>Fortnightly</td></tr><tr><th>2</th><td>3</td><td>50</td><td>Male</td><td>Jeans</td><td>Clothing</td><td>73</td><td>Massachusetts</td><td>S</td><td>Maroon</td><td>Spring</td><td>3.1</td><td>Yes</td><td>Cash</td><td>Free Shipping</td><td>Yes</td><td>Yes</td><td>23</td><td>Credit Card</td><td>Weekly</td></tr><tr><th>3</th><td>4</td><td>21</td><td>Male</td><td>Sandals</td><td>Footwear</td><td>90</td><td>Rhode Island</td><td>M</td><td>Maroon</td><td>Spring</td><td>3.5</td><td>Yes</td><td>PayPal</td><td>Next Day Air</td><td>Yes</td><td>Yes</td><td>49</td><td>PayPal</td><td>Weekly</td></tr><tr><th>4</th><td>5</td><td>45</td><td>Male</td><td>Blouse</td><td>Clothing</td><td>49</td><td>Oregon</td><td>M</td><td>Turquoise</td><td>Spring</td><td>2.7</td><td>Yes</td><td>Cash</td><td>Free Shipping</td><td>Yes</td><td>Yes</td><td>31</td><td>PayPal</td><td>Annually</td></tr></tbody></table>
+
+```python
+pt = pd.pivot_table(
+    df,
+    index="Category",
+    values=["Purchase Amount (USD)","Review Rating"],
+    aggfunc={"Purchase Amount (USD)":"mean", "Review Rating":"mean"}
+)
+display(pt)
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Purchase Amount (USD)</th><th>Review Rating</th></tr><tr><th>Category</th><th></th><th></th></tr></thead><tbody><tr><th>Accessories</th><td>59.838710</td><td>3.768629</td></tr><tr><th>Clothing</th><td>60.025331</td><td>3.723143</td></tr><tr><th>Footwear</th><td>60.255426</td><td>3.790651</td></tr><tr><th>Outerwear</th><td>57.172840</td><td>3.746914</td></tr></tbody></table>
+
+#### 20.5 Overall Purchasing Performance
+
+```python
+# =====================================
+# Shopping Tasks - Q4
+# =====================================
+#
+# Question:
+# What is the overall purchasing performance of the business — total revenue,
+# average purchase amount, and average review rating across all transactions?
+```
+
+```python
+Q4 = df.copy()
+```
+
+```python
+total_revenue = Q4["Purchase Amount (USD)"].sum()
+avg_purchase_amount = Q4["Purchase Amount (USD)"].mean()
+avg_review_rating = Q4["Review Rating"].mean()
+
+print(f"Total Revenue: ${total_revenue:,}")
+print(f"Average Purchase Amount: ${avg_purchase_amount:.2f}")
+print(f"Average Review Rating: ${avg_review_rating:.2f}")
+```
+
+**Output:**
+
+```text
+Total Revenue: $233,081
+Average Purchase Amount: $59.76
+Average Review Rating: $3.75
+```
+
+#### 20.6 Top 10 States by Revenue
+
+```python
+# =====================================
+# Shopping Tasks - Q5
+# =====================================
+#
+# Question:
+# Which 10 states generate the highest total revenue, and how much does the
+# top state outsell the lowest of that top-10 group?
+```
+
+```python
+g = df.groupby("Location")["Purchase Amount (USD)"].sum().sort_values(ascending=False).head(10)
+display(g)
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Purchase Amount (USD)</th></tr><tr><th>Location</th><th></th></tr></thead><tbody><tr><th>Montana</th><td>5784</td></tr><tr><th>Illinois</th><td>5617</td></tr><tr><th>California</th><td>5605</td></tr><tr><th>Idaho</th><td>5587</td></tr><tr><th>Nevada</th><td>5514</td></tr><tr><th>Alabama</th><td>5261</td></tr><tr><th>New York</th><td>5257</td></tr><tr><th>North Dakota</th><td>5220</td></tr><tr><th>West Virginia</th><td>5174</td></tr><tr><th>Nebraska</th><td>5172</td></tr></tbody></table>
+
+```python
+# اول طريقة سريعة بس معقدة
+# g.get_group("Montana")["Purchase Amount (USD)"].sum() - g.get_group("Nebraska")["Purchase Amount (USD)"].sum()
+
+# تاني طريقة
+diff = g.iloc[0] - g.iloc[-1]
+print(f"Top 1 : ${g.iloc[0]}" )
+print(f"Top 10 : ${g.iloc[-1]}" )
+print(f"{g.index[0]} outsells {g.index[-1]} by ${diff} ({diff / g.iloc[-1]:.1%})")
+```
+
+**Output:**
+
+```text
+Top 1 : $5784
+Top 10 : $5172
+Montana outsells Nebraska by $612 (11.8%)
+```
+
+#### 20.7 Subscription Status — Pivot Table vs Correlation
+
+```python
+# =====================================
+# Shopping Tasks - Q6
+# =====================================
+#
+# Question:
+# Do subscribed customers differ from non-subscribed customers in average
+# purchase amount and average number of previous purchases?
+```
+
+```python
+#pivot table الطريقة الاولى اسهل واحدة انى اعمل
+pt6 = pd.pivot_table(
+	df,
+	index="Subscription Status",
+	values=["Purchase Amount (USD)","Previous Purchases"],
+	aggfunc={"Purchase Amount (USD)":"mean" ,"Previous Purchases":"mean"}
+)
+display(pt6)
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Previous Purchases</th><th>Purchase Amount (USD)</th></tr><tr><th>Subscription Status</th><th></th><th></th></tr></thead><tbody><tr><th>No</th><td>25.080436</td><td>59.865121</td></tr><tr><th>Yes</th><td>26.084520</td><td>59.491928</td></tr></tbody></table>
+
+```python
+#correlation الطريقة التانية هنستخدم
+new_df = df.copy()
+new_df["Subscription Status"] = new_df["Subscription Status"].map({"Yes":1,"No":0})
+
+correlation_Between_PurchaseAmount_and_SubscriptionStatus = new_df["Subscription Status"].corr(new_df["Purchase Amount (USD)"])
+print(correlation_Between_PurchaseAmount_and_SubscriptionStatus)
+
+# almost close to 0 -> I think no relationship
+```
+
+**Output:**
+
+```text
+-0.006996040561289919
+```
+
+#### 20.8 Previous Purchases, Age & Correlation
+
+```python
+# =====================================
+# Shopping Tasks - Q7
+# =====================================
+#
+# Question:
+# Is there a relationship between a customer's number of previous purchases
+# and their review rating, or between customer age and purchase amount?
+```
+
+```python
+correlation_Between_ReviewRating_and_PreviousPurchases = df["Review Rating"].corr(df["Previous Purchases"])
+
+print(correlation_Between_ReviewRating_and_PreviousPurchases)
+```
+
+**Output:**
+
+```text
+0.004229099465270922
+```
+
+```python
+correlation_Between_customerage_and_purchaseamount = df["Age"].corr(df["Purchase Amount (USD)"])
+print(correlation_Between_customerage_and_purchaseamount)
+
+#### No meaningful relationship. Both correlations are close to 0 (0.004 and -0.010)
+```
+
+**Output:**
+
+```text
+-0.01042364737868652
+```
+
+#### 20.9 Discounts & Promo Codes — Correlation
+
+```python
+# =====================================
+# Shopping Tasks - Q7
+# =====================================
+#
+# Question:
+# Does applying a discount or using a promo code actually change the average
+# purchase amount or average review rating compared to purchases made without them?
+```
+
+```python
+new_df.head()
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Customer ID</th><th>Age</th><th>Gender</th><th>Item Purchased</th><th>Category</th><th>Purchase Amount (USD)</th><th>Location</th><th>Size</th><th>Color</th><th>Season</th><th>Review Rating</th><th>Subscription Status</th><th>Payment Method</th><th>Shipping Type</th><th>Discount Applied</th><th>Promo Code Used</th><th>Previous Purchases</th><th>Preferred Payment Method</th><th>Frequency of Purchases</th></tr></thead><tbody><tr><th>0</th><td>1</td><td>55</td><td>Male</td><td>Blouse</td><td>Clothing</td><td>53</td><td>Kentucky</td><td>L</td><td>Gray</td><td>Winter</td><td>3.1</td><td>1</td><td>Credit Card</td><td>Express</td><td>Yes</td><td>Yes</td><td>14</td><td>Venmo</td><td>Fortnightly</td></tr><tr><th>1</th><td>2</td><td>19</td><td>Male</td><td>Sweater</td><td>Clothing</td><td>64</td><td>Maine</td><td>L</td><td>Maroon</td><td>Winter</td><td>3.1</td><td>1</td><td>Bank Transfer</td><td>Express</td><td>Yes</td><td>Yes</td><td>2</td><td>Cash</td><td>Fortnightly</td></tr><tr><th>2</th><td>3</td><td>50</td><td>Male</td><td>Jeans</td><td>Clothing</td><td>73</td><td>Massachusetts</td><td>S</td><td>Maroon</td><td>Spring</td><td>3.1</td><td>1</td><td>Cash</td><td>Free Shipping</td><td>Yes</td><td>Yes</td><td>23</td><td>Credit Card</td><td>Weekly</td></tr><tr><th>3</th><td>4</td><td>21</td><td>Male</td><td>Sandals</td><td>Footwear</td><td>90</td><td>Rhode Island</td><td>M</td><td>Maroon</td><td>Spring</td><td>3.5</td><td>1</td><td>PayPal</td><td>Next Day Air</td><td>Yes</td><td>Yes</td><td>49</td><td>PayPal</td><td>Weekly</td></tr><tr><th>4</th><td>5</td><td>45</td><td>Male</td><td>Blouse</td><td>Clothing</td><td>49</td><td>Oregon</td><td>M</td><td>Turquoise</td><td>Spring</td><td>2.7</td><td>1</td><td>Cash</td><td>Free Shipping</td><td>Yes</td><td>Yes</td><td>31</td><td>PayPal</td><td>Annually</td></tr></tbody></table>
+
+```python
+# First way to get the relationship between  Discount Applied x Purchase Amount (USD),Review Rating
+pt7 = pd.pivot_table(
+	df,
+	index="Discount Applied",
+	values=["Purchase Amount (USD)","Review Rating"],
+	aggfunc={"Purchase Amount (USD)":"mean" ,"Review Rating":"mean"}
+)
+display(pt7)
+# مفيش اختلاف تقريبا او حاجة بسيطة جدا
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Purchase Amount (USD)</th><th>Review Rating</th></tr><tr><th>Discount Applied</th><th></th><th></th></tr></thead><tbody><tr><th>No</th><td>60.130454</td><td>3.757715</td></tr><tr><th>Yes</th><td>59.279070</td><td>3.739654</td></tr></tbody></table>
+
+##### Discount Applied
+
+```python
+# second way to get the relationship between  -> Discount Applied  x Purchase Amount (USD),Review Rating
+# convert Discount Applied from string into int column to apply map function and to save the original dataframe
+
+new_df["Discount Applied int"] = new_df["Discount Applied"].map({"Yes":1,"No":0})
+```
+
+```python
+correlation_Between_DiscountInt_and_PurchaseAmount = new_df["Discount Applied int"].corr(new_df["Purchase Amount (USD)"])
+print(correlation_Between_DiscountInt_and_PurchaseAmount)
+```
+
+**Output:**
+
+```text
+-0.017798054690021662
+```
+
+```python
+correlation_Between_DiscountInt_and_RevwiewRating = new_df["Discount Applied int"].corr(new_df["Review Rating"])
+print(correlation_Between_DiscountInt_and_RevwiewRating)
+```
+
+**Output:**
+
+```text
+-0.012485694375461879
+```
+
+##### Promo Code Used
+
+```python
+# first way to get the relationship between  Promo Code Used x Purchase Amount (USD),Review Rating
+pt8 = pd.pivot_table(
+	new_df,
+	index="Promo Code Used",
+	values=["Purchase Amount (USD)","Review Rating"],
+	aggfunc={"Purchase Amount (USD)":"mean" ,"Review Rating":"mean"}
+
+)
+
+display(pt8)
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Purchase Amount (USD)</th><th>Review Rating</th></tr><tr><th>Promo Code Used</th><th></th><th></th></tr></thead><tbody><tr><th>No</th><td>60.130454</td><td>3.757715</td></tr><tr><th>Yes</th><td>59.279070</td><td>3.739654</td></tr></tbody></table>
+
+```python
+# second way to get the relationship between  Promo Code Used x Purchase Amount (USD),Review Rating
+new_df["Promo Code Used int"] = new_df["Promo Code Used"].map({"Yes":1,"No":0})
+new_df.head()
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>Customer ID</th><th>Age</th><th>Gender</th><th>Item Purchased</th><th>Category</th><th>Purchase Amount (USD)</th><th>Location</th><th>Size</th><th>Color</th><th>Season</th><th>...</th><th>Subscription Status</th><th>Payment Method</th><th>Shipping Type</th><th>Discount Applied</th><th>Promo Code Used</th><th>Previous Purchases</th><th>Preferred Payment Method</th><th>Frequency of Purchases</th><th>Discount Applied int</th><th>Promo Code Used int</th></tr></thead><tbody><tr><th>0</th><td>1</td><td>55</td><td>Male</td><td>Blouse</td><td>Clothing</td><td>53</td><td>Kentucky</td><td>L</td><td>Gray</td><td>Winter</td><td>...</td><td>1</td><td>Credit Card</td><td>Express</td><td>Yes</td><td>Yes</td><td>14</td><td>Venmo</td><td>Fortnightly</td><td>1</td><td>1</td></tr><tr><th>1</th><td>2</td><td>19</td><td>Male</td><td>Sweater</td><td>Clothing</td><td>64</td><td>Maine</td><td>L</td><td>Maroon</td><td>Winter</td><td>...</td><td>1</td><td>Bank Transfer</td><td>Express</td><td>Yes</td><td>Yes</td><td>2</td><td>Cash</td><td>Fortnightly</td><td>1</td><td>1</td></tr><tr><th>2</th><td>3</td><td>50</td><td>Male</td><td>Jeans</td><td>Clothing</td><td>73</td><td>Massachusetts</td><td>S</td><td>Maroon</td><td>Spring</td><td>...</td><td>1</td><td>Cash</td><td>Free Shipping</td><td>Yes</td><td>Yes</td><td>23</td><td>Credit Card</td><td>Weekly</td><td>1</td><td>1</td></tr><tr><th>3</th><td>4</td><td>21</td><td>Male</td><td>Sandals</td><td>Footwear</td><td>90</td><td>Rhode Island</td><td>M</td><td>Maroon</td><td>Spring</td><td>...</td><td>1</td><td>PayPal</td><td>Next Day Air</td><td>Yes</td><td>Yes</td><td>49</td><td>PayPal</td><td>Weekly</td><td>1</td><td>1</td></tr><tr><th>4</th><td>5</td><td>45</td><td>Male</td><td>Blouse</td><td>Clothing</td><td>49</td><td>Oregon</td><td>M</td><td>Turquoise</td><td>Spring</td><td>...</td><td>1</td><td>Cash</td><td>Free Shipping</td><td>Yes</td><td>Yes</td><td>31</td><td>PayPal</td><td>Annually</td><td>1</td><td>1</td></tr></tbody></table>
+<p>5 rows × 21 columns</p>
+
+```python
+correlation_Between_PromoCodeInt_and_PurchaseAmount = new_df["Promo Code Used int"].corr(new_df["Purchase Amount (USD)"])
+print(correlation_Between_PromoCodeInt_and_PurchaseAmount)
+# تقريبا بردو مفيش علاقة عشان الكوريلاشن قريب من الصفر
+```
+
+**Output:**
+
+```text
+-0.017798054690021662
+```
+
+```python
+correlation_Between_PromoCodeInt_and_ReviewRating = new_df["Promo Code Used int"].corr(new_df["Review Rating"])
+print(correlation_Between_PromoCodeInt_and_ReviewRating)
+# تقريبا بردو مفيش علاقة عشان الكوريلاشن قريب من الصفر
+```
+
+**Output:**
+
+```text
+-0.012485694375461879
+```
+
+```python
+(df["Discount Applied"] != df["Promo Code Used"]).sum()   # 0
+```
+
+**Output:**
+
+```text
+np.int64(0)
+```
+
+#### 20.10 Spending Across Seasons
+
+```python
+# =====================================
+# Shopping Tasks - Q8
+# =====================================
+#
+# Question:
+# How does spending behavior (average purchase amount and category mix) shift
+# across the four seasons?
+```
+
+```python
+# Average and total spending per season
+spend = df.groupby("Season")["Purchase Amount (USD)"].agg(["mean", "sum", "count"])
+
+display(spend)
+```
+
+**Output:**
+
+<table><thead><tr><th></th><th>mean</th><th>sum</th><th>count</th></tr><tr><th>Season</th><th></th><th></th><th></th></tr></thead><tbody><tr><th>Fall</th><td>61.556923</td><td>60018</td><td>975</td></tr><tr><th>Spring</th><td>58.737738</td><td>58679</td><td>999</td></tr><tr><th>Summer</th><td>58.405236</td><td>55777</td><td>955</td></tr><tr><th>Winter</th><td>60.357364</td><td>58607</td><td>971</td></tr></tbody></table>
+
+```python
+# Average purchase amount per season and category
+Last = pd.pivot_table(
+    df,
+    index="Season",
+    columns="Category",
+    values="Purchase Amount (USD)",
+    aggfunc="mean")
+
+display(Last)
+
+# Fall has the highest average purchase  and Summer the lowest
+# Clothing is the largest category in every season, followed by Accessories.
+```
+
+**Output:**
+
+<table><thead><tr><th>Category</th><th>Accessories</th><th>Clothing</th><th>Footwear</th><th>Outerwear</th></tr><tr><th>Season</th><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><th>Fall</th><td>61.339506</td><td>61.405152</td><td>63.713235</td><td>59.761364</td></tr><tr><th>Spring</th><td>56.501661</td><td>60.995595</td><td>58.619632</td><td>54.629630</td></tr><tr><th>Summer</th><td>60.987179</td><td>56.563725</td><td>58.706250</td><td>57.040000</td></tr><tr><th>Winter</th><td>60.366337</td><td>60.879464</td><td>60.571429</td><td>57.025000</td></tr></tbody></table>
