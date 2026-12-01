@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="360" viewBox="0 0 400 360" role="img" aria-label="Animated panda waving">
+  <style>
+    .body { animation: breathe 3s ease-in-out infinite; transform-origin: 200px 330px; }
+    .head { animation: tilt 4s ease-in-out infinite; transform-origin: 200px 200px; }
+    .wave { animation: wave 1.2s ease-in-out infinite; transform-origin: 268px 232px; }
+    .eye { animation: blink 3.5s infinite; transform-box: fill-box; transform-origin: center; }
+    .leaf { animation: sway 2.5s ease-in-out infinite; transform-origin: 108px 128px; }
+    @keyframes breathe { 50% { transform: scale(1.015, .985); } }
+    @keyframes tilt { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+    @keyframes wave { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(22deg); } }
+    @keyframes blink { 0%,92%,100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+    @keyframes sway { 50% { transform: rotate(14deg); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <circle cx="200" cy="185" r="165" fill="#f3d9ea"/>
+  <ellipse cx="200" cy="332" rx="125" ry="14" fill="#000" opacity=".15"/>
+
+  <g class="body">
+    <ellipse cx="200" cy="260" rx="82" ry="72" fill="#fff" stroke="#222" stroke-width="4"/>
+    <!-- feet -->
+    <ellipse cx="135" cy="312" rx="38" ry="26" fill="#222"/>
+    <ellipse cx="265" cy="312" rx="38" ry="26" fill="#222"/>
+    <ellipse cx="135" cy="316" rx="17" ry="12" fill="#f4a6c0"/>
+    <ellipse cx="265" cy="316" rx="17" ry="12" fill="#f4a6c0"/>
+  </g>
+
+  <!-- bamboo -->
+  <rect x="102" y="112" width="14" height="180" rx="6" fill="#5aa845"/>
+  <path d="M102 160h14M102 210h14M102 260h14" stroke="#33702a" stroke-width="4"/>
+  <g class="leaf" fill="#6cc04a">
+    <path d="M108 128 C80 90 50 95 38 108 C60 128 85 135 108 128Z"/>
+    <path d="M108 124 C112 85 138 72 158 74 C150 100 132 120 108 124Z"/>
+  </g>
+  <path d="M145 222 C115 220 92 230 98 250 C105 268 135 262 158 250Z" fill="#222"/>
+
+  <!-- waving arm -->
+  <g class="wave">
+    <path d="M250 222 C285 220 305 190 318 165 C335 140 368 160 354 188 C336 228 300 258 256 258Z" fill="#222"/>
+    <ellipse cx="338" cy="173" rx="10" ry="12" fill="#f4a6c0"/>
+  </g>
+
+  <g class="head">
+    <circle cx="128" cy="80" r="32" fill="#222"/>
+    <circle cx="272" cy="80" r="32" fill="#222"/>
+    <ellipse cx="200" cy="145" rx="98" ry="86" fill="#fff" stroke="#222" stroke-width="4"/>
+    <ellipse cx="162" cy="140" rx="25" ry="32" transform="rotate(35 162 140)" fill="#222"/>
+    <ellipse cx="238" cy="140" rx="25" ry="32" transform="rotate(-35 238 140)" fill="#222"/>
+    <g class="eye"><circle cx="166" cy="136" r="11" fill="#fff"/><circle cx="168" cy="137" r="6" fill="#111"/><circle cx="170" cy="134" r="2.5" fill="#fff"/></g>
+    <g class="eye"><circle cx="234" cy="136" r="11" fill="#fff"/><circle cx="232" cy="137" r="6" fill="#111"/><circle cx="234" cy="134" r="2.5" fill="#fff"/></g>
+    <circle cx="137" cy="180" r="13" fill="#f4a6c0" opacity=".7"/>
+    <circle cx="263" cy="180" r="13" fill="#f4a6c0" opacity=".7"/>
+    <ellipse cx="200" cy="171" rx="13" ry="9" fill="#222"/>
+    <path d="M200 180v9M200 189q-12 14-24 0M200 189q12 14 24 0" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
