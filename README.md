@@ -27,6 +27,7 @@
 
 ***Resources***
 
+- Instant Software Solutions by Eng-Ismail Mostafa
 - [Learn Pandas in 1-hour](https://youtu.be/VXtjG_GzO7Q?si=4CV1EwcKKFjz9Erl)
 - [Python for Data Analytics - Full Course for Beginners](https://youtu.be/wUSDVGivd-8?si=iV8tdMe6mB2po3GV)
 - [4 Best Pandas GitHub repos. Exercises and Projects](https://medium.com/@DoaaA/4-best-pandas-github-repos-a3627a3c5a89)
